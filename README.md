@@ -1,4 +1,4 @@
-# ALEX 2.0 · v3.1 estable
+# ALEX 2.0 · v4.0 modo juego
 
 Sistema personal de desarrollo integral. PWA para iPhone publicada con GitHub Pages.
 
@@ -17,3 +17,11 @@ Sistema personal de desarrollo integral. PWA para iPhone publicada con GitHub Pa
 - Respeta la isla dinámica y la barra inferior del iPhone.
 - Copias de seguridad más robustas; migra datos de la versión 1 si existen.
 - La racha ya no marca 0 por no haber completado todavía el día de hoy.
+
+## Cambios v4.0 · modo juego
+- Nueva pantalla de juego: misión del día (aprender → recordar → aplicar), versión rápida de 2 min, repasos 1-3-7-14-30.
+- Todo con toques, sin escribir: cartas, preguntas, escenarios, combos, cofre diario, reto semanal, logros.
+- Misiones en la vida real y registro del gimnasio con un toque.
+- Mapa de las 8 áreas con nivel por área y Arena contrarreloj de 60 s.
+- Bonus por volver después de una pausa.
+- El contenido está en `content.js` (fácil de ampliar). La versión anterior sigue en `classic.html` (Perfil → Modo clásico) con los mismos datos.

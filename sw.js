@@ -1,8 +1,9 @@
-// ALEX 2.0 · service worker v3.1
-// Página: primero internet, saltándose la caché de 10 min de GitHub (cambios al instante); sin conexión, la copia guardada.
-// Iconos y manifest: primero la copia guardada.
-const CACHE = 'alex20-v3.3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/icon-180.png'];
+// ALEX 2.0 · service worker v4.0
+// Siempre intenta cargar la última versión desde internet (sin la caché de 10 min de GitHub).
+// Sin conexión, usa la copia guardada para que la app funcione igual.
+const CACHE = 'alex20-v4.0';
+const ASSETS = ['./', './index.html', './content.js', './classic.html', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/icon-180.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -20,18 +21,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  const isPage = req.mode === 'navigate' || req.destination === 'document';
-  if (isPage) {
-    event.respondWith(
-      fetch(req, { cache: 'no-cache' })
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
+  const isPage = req.mode === 'navigate';
   event.respondWith(
-    caches.match(req).then(cached => cached || fetch(req).then(res => {
-      const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
-    }))
+    fetch(req, { cache: 'no-cache' })
+      .then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(req).then(hit => hit || (isPage ? caches.match('./index.html') : undefined)))
   );
 });

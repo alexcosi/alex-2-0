@@ -1,143 +1,355 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b2b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1422">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ALEX 2.0"><title>ALEX 2.0</title>
+<meta name="apple-mobile-web-app-title" content="ALEX 2.0">
+<title>ALEX 2.0</title>
 <style>
-:root{--bg:#0b1422;--panel:#121f31;--panel2:#18283d;--ink:#f3f0e9;--muted:#a8b4c3;--line:#2b3b50;--gold:#d8b46a;--red:#c76a5e;--mint:#8ec5ad;--blue:#8eb4d8;--shadow:0 18px 48px #0005;--r:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#243954 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1220px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left))}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 24px}.brand{display:flex;align-items:center;gap:12px}.crest{width:44px;height:44px;border:1px solid #806c45;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:23px;background:linear-gradient(145deg,#293b50,#111c2c)}.brand small,.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-size:10px;font-weight:800}.brand b{display:block;font-size:17px;letter-spacing:.05em}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:650}.btn:hover{border-color:var(--gold)}.btn.primary{background:var(--gold);color:#182131;border-color:var(--gold)}.btn.ghost{background:transparent}.hero{border:1px solid #46566a;border-radius:28px;padding:clamp(22px,4vw,42px);background:linear-gradient(115deg,#182a40ed,#111d2deb),linear-gradient(90deg,#263a52,#0d1828);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"武";position:absolute;right:4%;top:-35px;font-family:serif;font-size:210px;color:#ffffff08;pointer-events:none}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.045em;margin:10px 0 12px;max-width:720px}.hero p{color:#c1ccd8;max-width:650px;margin:0}.hero-row{display:flex;align-items:end;justify-content:space-between;gap:24px;position:relative;z-index:1}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chip{font-size:11px;border:1px solid #ffffff2a;border-radius:99px;padding:5px 10px;color:#d9e0e7}.quote{border-left:2px solid var(--gold);padding:7px 0 7px 14px;color:#e8d6ac;max-width:250px;font-family:Georgia,serif;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}.stat,.card{background:linear-gradient(145deg,var(--panel),#101b2a);border:1px solid var(--line);border-radius:var(--r);padding:18px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:27px;letter-spacing:-.04em}.stat em{font-style:normal;color:var(--gold);font-size:11px;margin-left:5px}.progress{height:7px;background:#29384b;border-radius:20px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f1d89b);border-radius:20px}
-.nav{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;padding-top:calc(4px + env(safe-area-inset-top));margin-top:calc(-1 * env(safe-area-inset-top));z-index:10;background:#0b1422ed;backdrop-filter:blur(16px)}.nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px}.nav button.active{background:#26364b;border-color:#536176;color:var(--ink)}
-.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:22px 0 14px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.card h3{margin:0 0 8px;font-size:17px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:800}.task{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--gold);width:18px;height:18px;margin-top:3px}.task label{flex:1}.task b{display:block}.task small{color:var(--muted)}.task.done b{text-decoration:line-through;color:#9eacb9}.pill{font-size:11px;border-radius:8px;background:#29384b;color:#d7e1eb;padding:4px 8px}.gold{color:var(--gold)}.green{color:var(--mint)}.red{color:var(--red)}.field{width:100%;background:#0d1928;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.field:focus{border-color:var(--gold)}textarea.field{resize:vertical;min-height:90px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.area{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}.area:last-child{border:0}.area-icon{width:38px;height:38px;border-radius:12px;background:#27384d;display:grid;place-items:center;color:var(--gold);font-weight:800;flex-shrink:0}.area-content{flex:1}.area-content b{display:block}.area-content p{margin:3px 0;color:var(--muted);font-size:12px}.score{font-weight:800;color:var(--gold);font-size:13px}
-.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#18283a;border:1px solid var(--line);border-radius:13px;padding:10px 7px;text-align:center;min-height:92px}.day b{display:block;font-size:11px;color:var(--muted)}.day span{display:block;font-size:18px;margin:7px 0}.day small{font-size:10px;color:var(--gold)}
-.samurai-step{border:1px solid var(--line);border-radius:14px;padding:14px;margin:9px 0;background:#111e2e}.samurai-step b{color:var(--gold)}details{border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:9px 0;background:#111e2e}summary{cursor:pointer;font-weight:700}details p,details li{color:#bdc8d4}.feedback-item{border-left:2px solid var(--gold);padding:8px 0 8px 13px;margin:8px 0}.empty{padding:25px;text-align:center;border:1px dashed #46566a;border-radius:15px;color:var(--muted)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e8d6ac;color:#1b2635;padding:11px 17px;border-radius:12px;font-weight:750;box-shadow:var(--shadow);display:none;z-index:99}.footer{text-align:center;color:#718096;font-size:11px;padding:28px 0 0}
-@media(max-width:850px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.hero-row{display:block}.quote{margin-top:20px}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.shell{padding:calc(12px + env(safe-area-inset-top)) 13px calc(90px + env(safe-area-inset-bottom))}.top{align-items:flex-start}.top-actions .btn{padding:8px 10px;font-size:12px}.hero{border-radius:21px}.hero h1{font-size:39px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.day-grid{grid-template-columns:repeat(4,1fr)}.section-head h2{font-size:22px}}
-.top{padding:4px 0 14px;align-items:center}.brand b{font-size:18px;letter-spacing:.04em}.crest{width:36px;height:36px;font-size:19px;border-radius:11px}.btn.icon{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:17px}
-.lvl{border:1px solid #806c45;border-radius:22px;padding:18px;background:linear-gradient(145deg,#1b2c42,#101b2a);box-shadow:var(--shadow)}.lvl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.lvl-label{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.lvl-head strong{font-size:44px;line-height:1;letter-spacing:-.04em}.lvl-head em{font-style:normal;color:var(--gold);font-size:15px;margin-left:8px;font-weight:600}.lvl-xp{text-align:right}.lvl-xp strong{font-size:30px;color:var(--gold)}.lvl-xp span{display:block;color:var(--muted);font-size:12px}.lvl-bar{height:10px;margin:14px 0 8px}
-.stats{grid-template-columns:repeat(2,1fr)!important;margin:10px 0 16px!important}
-.home-quote{font-family:Georgia,serif;color:#e4cf9f;font-size:16px;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0}
-</style></head>
-<body><div class="shell">
-<header class="top"><div class="brand"><div class="crest">武</div><b>ALEX 2.0</b></div><div class="top-actions"><button class="btn ghost icon" onclick="exportBackup()" aria-label="Copia de seguridad">↧</button><button class="btn ghost icon" onclick="showView('feedback')" aria-label="Feedback">✦</button></div></header>
-<section class="lvl"><div class="lvl-head"><div><span class="lvl-label">Nivel</span><strong id="level">01</strong><em id="levelName">Iniciando</em></div><div class="lvl-xp"><strong id="xp">0</strong><span>XP</span></div></div><div class="progress lvl-bar"><i id="levelBar" style="width:0%"></i></div><div class="tiny" id="levelNext">Faltan 100 XP para el nivel 2</div></section>
-<div class="stats"><div class="stat"><span>Racha</span><strong id="streak">0</strong><em>días</em><div class="tiny" id="streakHint">Sin castigos por reiniciar</div></div><div class="stat"><span>Misiones</span><strong id="done">0</strong><em>total</em><div class="tiny">Pequeñas victorias</div></div></div>
-<nav class="nav"><button class="active" data-view="home">⌂ Inicio</button><button data-view="today">◷ Mi día</button><button data-view="journey">◇ Mi evolución</button><button data-view="samurai">⚔ Método Samurái</button><button data-view="memory">▤ Memory Lab</button><button data-view="social">◎ Social Lab</button><button data-view="review">↗ Revisión</button><button data-view="gym">🏋 Gym Lab</button><button data-view="academy">✧ AI Academy</button><button data-view="rewards">★ Rewards</button><button data-view="feedback">✦ Feedback</button></nav>
-<main>
-<section class="view active" id="home"><div class="section-head"><div><div class="eyebrow">Panel de mando</div><h2>Tu camino, hoy.</h2><p id="todayDate"></p></div><button class="btn primary" onclick="showView('today')">Empezar entrenamiento →</button></div>
-<div class="grid"><div class="card span-7"><div class="row"><div><div class="tag">Misión principal</div><h3 id="homeMission">Presentarte. Aunque sean dos minutos.</h3></div><span class="pill">15 MIN</span></div><p class="muted">La victoria de hoy es cumplir el compromiso contigo mismo. Si tienes poca energía, haz la versión mínima.</p><div class="progress"><i id="todayProgress" style="width:0%"></i></div><p class="tiny" id="todayProgressText">0 de 3 bloques completados</p><div class="actions"><button class="btn primary" onclick="showView('today')">Ir a mi día</button><button class="btn" onclick="completeMinimum()">Hacer versión mínima · 2 min</button></div></div>
-<div class="card span-5"><p class="home-quote">“El que sirve a los demás, lidera. El que cumple consigo mismo, se transforma.”</p><div class="tag" style="margin-top:14px">Código de hoy</div><h3>Intención antes que técnica.</h3><p class="muted">Antes de actuar, pregúntate: ¿para qué quiero hacer esto? ¿A quién ayuda? ¿Qué energía estoy aportando?</p><span class="pill">SAMURAI MINDSET</span></div>
-<div class="card span-6"><div class="row"><h3>Las 8 áreas de crecimiento</h3><span class="tiny">Tu mapa personal</span></div><div id="homeAreas"></div></div>
-<div class="card span-6"><div class="row"><h3>Esta semana</h3><span class="tiny">Consistencia, no perfección</span></div><div class="day-grid" id="weekGrid"></div><p class="tiny">Los días muestran si registraste al menos una misión.</p></div>
-<div class="card span-12"><div class="row"><h3>Principio de la temporada</h3><span class="tag">Temporada 01</span></div><p class="quote">No vas a esperar a sentirte motivado. Vas a hacer que empezar sea tan sencillo que no necesites negociar contigo mismo.</p></div></div></section>
-<section class="view" id="today"><div class="section-head"><div><div class="eyebrow">Ritual nocturno</div><h2>Mi día · 15 minutos</h2><p>Aprende · Recuerda · Aplica. La versión mínima también cuenta.</p></div><span class="pill" id="todayStamp"></span></div>
-<div class="grid"><div class="card span-8"><div class="tag">01 · 5 minutos</div><h3>Aprender algo que merezca quedarse</h3><p class="muted">Elige un concepto pequeño. Compréndelo y explícalo con tus palabras.</p><label class="tiny">¿Qué has aprendido hoy?</label><textarea class="field" id="learnText" placeholder="Concepto, idea o aprendizaje..."></textarea><div class="task"><input type="checkbox" id="learnDone" onchange="toggleTask('learn',this.checked)"><label for="learnDone"><b>He completado el bloque de aprendizaje</b><small>+10 XP</small></label></div></div>
-<div class="card span-4"><div class="tag">Tu foco de hoy</div><h3 id="focusTitle">Comunicación</h3><p class="muted" id="focusDesc">Escucha para comprender antes de responder.</p><div class="pill" id="focusDay">MARTES</div></div>
-<div class="card span-8"><div class="tag">02 · 5 minutos</div><h3>Recuperar sin mirar</h3><p class="muted">Recuperar información fortalece el aprendizaje. No releas primero: intenta recordarlo.</p><label class="tiny">¿Qué recuerdas de ayer o de un aprendizaje anterior?</label><textarea class="field" id="recallText" placeholder="Escribe lo que recuerdas sin consultar..."></textarea><div class="task"><input type="checkbox" id="recallDone" onchange="toggleTask('recall',this.checked)"><label for="recallDone"><b>He intentado recordar activamente</b><small>+10 XP</small></label></div></div>
-<div class="card span-4"><div class="tag">03 · 5 minutos</div><h3>Aplicarlo en la vida</h3><p class="muted">Una idea se convierte en aprendizaje cuando cambia una acción.</p><label class="tiny">¿Qué acción concreta harás?</label><textarea class="field" id="applyText" placeholder="Mañana voy a..."></textarea><div class="task"><input type="checkbox" id="applyDone" onchange="toggleTask('apply',this.checked)"><label for="applyDone"><b>He definido una acción real</b><small>+10 XP</small></label></div></div>
-<div class="card span-12"><div class="row"><div><div class="tag">Misión opcional</div><h3>Haz algo exclusivamente por ti.</h3><p class="muted">Una acción que no dependa de aprobación, compañía ni reconocimiento.</p></div><span class="pill">+5 XP</span></div><input class="field" id="selfAction" placeholder="Hoy hice por mí..."><div class="actions"><button class="btn" onclick="saveSelfAction()">Registrar misión personal</button><button class="btn primary" onclick="saveTodayNotes()">Guardar mi sesión</button></div></div></div></section>
-<section class="view" id="journey"><div class="section-head"><div><div class="eyebrow">Tu mapa de desarrollo</div><h2>Mi evolución.</h2><p>Ocho áreas, una dirección: ser más autónomo, capaz y constante.</p></div></div><div class="grid"><div class="card span-7"><h3>Áreas de desarrollo</h3><div id="allAreas"></div></div><div class="card span-5"><h3>Tu compromiso de 30 días</h3><p class="muted">La primera temporada no busca perfección. Busca que el sistema sobreviva a los días difíciles.</p><div id="milestones"></div></div><div class="card span-12"><h3>Calendario de entrenamiento semanal</h3><div id="schedule"></div></div></div></section>
-<section class="view" id="samurai"><div class="section-head"><div><div class="eyebrow">Código de conducta</div><h2>Método Samurái.</h2><p>Contenido estructurado a partir de tus apuntes originales. Las interpretaciones dudosas se mantienen señaladas.</p></div><span class="pill">MANUAL INTEGRADO</span></div>
-<div class="grid"><div class="card span-12"><div class="tag">La secuencia central</div><h3>Escuchar → Reformular → Validar → Preguntar → Avanzar</h3><p class="muted">La técnica es visible; la intención y el contexto condicionan cómo se recibe.</p></div>
-<div class="card span-6"><h3>Las tres capas</h3><div class="samurai-step"><b>Intención · Para qué</b><p>El espíritu que guía la conversación: qué buscas conseguir y desde dónde actúas.</p></div><div class="samurai-step"><b>Contexto</b><p>La situación, la relación y el momento cambian el significado de lo que se dice.</p></div><div class="samurai-step"><b>Técnica</b><p>Herramientas concretas: escuchar, reformular, preguntar, validar y dar feedback.</p></div></div>
-<div class="card span-6"><h3>Las cuatro técnicas</h3><div class="samurai-step"><b>Kamae · Escuchar</b><p>Silencio completo, atención y espacio. No preparar la respuesta mientras la otra persona habla.</p></div><div class="samurai-step"><b>Irimi · Reformular</b><p>«Si te he entendido bien, lo que dices es… ¿Es así?»</p></div><div class="samurai-step"><b>Tenkan · Validar</b><p>Reconocer que comprendes su perspectiva. Validar no significa necesariamente estar de acuerdo.</p></div><div class="samurai-step"><b>Nage · Preguntar</b><p>Profundizar con preguntas concretas para entender necesidades, motivos y datos.</p></div></div>
-<div class="card span-6"><h3>Preguntas que concretan</h3><p class="muted">Cuando algo sea abstracto, pide una situación observable.</p><ul><li><b>Qué:</b> ¿qué ha ocurrido exactamente?</li><li><b>Cómo:</b> ¿cómo ha sucedido?</li><li><b>Cuándo:</b> ¿cuándo ocurrió?</li><li><b>Quién:</b> ¿quién estaba implicado?</li><li><b>Dónde:</b> ¿dónde sucedió?</li><li><b>Por qué:</b> ¿qué motivo hay detrás?</li></ul></div>
-<div class="card span-6"><h3>La metáfora de las puertas</h3><div class="samurai-step"><b>Puerta cerrada</b><p>No quiere hablar ahora. No intervenir ni forzar.</p></div><div class="samurai-step"><b>Puerta medio abierta · Pull</b><p>Quiere hablar, pero ofrece resistencia. Tú hablas poco y escuchas.</p></div><div class="samurai-step"><b>Puerta abierta · Push</b><p>Quiere saber más. Tú aportas información y la otra persona escucha.</p></div></div>
-<div class="card span-6"><h3>Feedback útil sin hacer daño</h3><p class="muted">Hablar de comportamiento, no de identidad. Describir algo observable y específico.</p><div class="samurai-step"><b>Situación → Comportamiento → Consecuencia</b><p>«En la reunión del martes, cuando presentaste la propuesta antes de terminar el análisis, no pudimos revisar los datos completos y repetimos parte del trabajo».</p></div><p>Si la conversación escala, evita el conflicto improductivo y retómala en otro momento.</p></div>
-<div class="card span-6"><h3>Decisiones y liderazgo</h3><ul><li>Facilitar el proceso, no imponer la respuesta.</li><li>Pasar de lo inespecífico a lo específico.</li><li>De opiniones a datos.</li><li>De culpar a aprender.</li><li>De criticar a proponer y ayudar.</li><li>De improvisar a agenda, respeto y disciplina.</li><li>De quién tiene razón a qué podemos aprender.</li></ul></div>
-<div class="card span-12"><h3>Los tres marcos: «Sí, pero» · «Si tú» · «¿Y si?»</h3><div class="grid"><div class="tile span-4"><b>«Sí, pero…»</b><p class="muted">Discusión, miedo, prevención o evitar algo. Pregunta: ¿qué intentas evitar?</p></div><div class="tile span-4"><b>«Si tú…»</b><p class="muted">Conseguir algo, ambición, frustración o dependencia. Pregunta: ¿qué depende de ti?</p></div><div class="tile span-4"><b>«¿Y si…?»</b><p class="muted">Colaboración y contribución. Pregunta: ¿cómo puedo ayudar?</p></div></div><p class="tiny">Interpretación organizada de tus notas; no se presenta como una clasificación científica universal.</p></div>
-<div class="card span-12"><h3>R1, R2 y R3 · Separar hechos de interpretaciones</h3><div class="grid"><div class="tile"><b>R1 · Observable</b><p class="muted">Lo que puedes ver, oír o comprobar.</p></div><div class="tile"><b>R2 · Juicios</b><p class="muted">Razones e interpretaciones construidas a partir de lo observado.</p></div><div class="tile"><b>R3 · Opiniones</b><p class="muted">Opiniones, rumores o conclusiones alejadas del hecho directo.</p></div></div></div>
-<div class="card span-12"><h3>Practica una conversación Samurái</h3><p class="muted">Elige una conversación real reciente y escribe cómo la mejorarías usando el método.</p><textarea class="field" id="samuraiPractice" placeholder="Situación, intención, contexto, qué escucharía, cómo reformularía y qué preguntaría..."></textarea><button class="btn primary" onclick="saveSamurai()">Guardar reflexión · +10 XP</button></div></div></section>
-<section class="view" id="memory"><div class="section-head"><div><div class="eyebrow">Aprender para recordar</div><h2>Memory Lab.</h2><p>Recuperación activa, ejemplos concretos y repasos espaciados.</p></div></div><div class="grid"><div class="card span-5"><h3>Nueva ficha de aprendizaje</h3><label class="tiny">Concepto</label><input class="field" id="memTitle" placeholder="Ej. Escucha activa"><label class="tiny">Explicación con tus palabras</label><textarea class="field" id="memBody" placeholder="¿Qué significa?"></textarea><label class="tiny">Ejemplo o aplicación real</label><textarea class="field" id="memExample" placeholder="¿Dónde lo aplicarás?"></textarea><button class="btn primary" onclick="addMemory()">Guardar aprendizaje</button></div><div class="card span-7"><h3>Biblioteca de aprendizaje</h3><p class="muted">Repasa sin mirar primero. Programa sugerida: día 1, 3, 7, 14 y 30.</p><div id="memoryList"><div class="empty">Todavía no tienes fichas. Guarda tu primer aprendizaje.</div></div></div></div></section>
-<section class="view" id="social"><div class="section-head"><div><div class="eyebrow">Conexión y presencia</div><h2>Social Lab.</h2><p>Entrena la capacidad de entretener, comunicar, escuchar y cuidar relaciones.</p></div></div><div class="grid"><div class="card span-6"><h3>Gimnasio de conversación</h3><div id="promptBox" class="samurai-step"><b>Pregunta para hoy</b><p id="promptText">¿Qué experiencia te ha cambiado la forma de ver algo?</p></div><button class="btn" onclick="nextPrompt()">Dame otra pregunta ↻</button><p class="tiny">Reto: escucha la respuesta, reformula una idea y haz una pregunta que profundice.</p></div><div class="card span-6"><h3>Relaciones que quiero cuidar</h3><label class="tiny">Persona / relación</label><input class="field" id="relationName" placeholder="Amigo, familiar, pareja..."><label class="tiny">Próxima acción</label><input class="field" id="relationAction" placeholder="Llamar, proponer un plan, escribir..."><button class="btn primary" onclick="addRelation()">Guardar acción</button><div id="relationList"></div></div><div class="card span-6"><h3>Plan de pareja / entretenimiento</h3><textarea class="field" id="dateIdea" placeholder="Idea de plan, experiencia o actividad para compartir..."></textarea><button class="btn" onclick="saveDateIdea()">Guardar idea</button></div><div class="card span-6"><h3>Entrenamiento de storytelling</h3><p class="muted">Cuenta una historia en 60 segundos: contexto, tensión, giro y conclusión.</p><textarea class="field" id="storyText" placeholder="¿Qué historia podrías contar?"></textarea><button class="btn" onclick="saveStory()">Guardar práctica</button></div></div></section>
-<section class="view" id="review"><div class="section-head"><div><div class="eyebrow">Cierre de ciclo</div><h2>Revisión semanal.</h2><p>La revisión transforma experiencia en aprendizaje.</p></div></div><div class="grid"><div class="card span-7"><h3>Tu reflexión de la semana</h3><label class="tiny">¿Qué he conseguido?</label><textarea class="field" id="revWin"></textarea><label class="tiny">¿Qué he aprendido y qué recuerdo?</label><textarea class="field" id="revLearn"></textarea><label class="tiny">¿Qué he aplicado en la realidad?</label><textarea class="field" id="revApply"></textarea><label class="tiny">¿Qué me ha hecho abandonar o posponer?</label><textarea class="field" id="revBlock"></textarea><label class="tiny">¿Qué haré diferente la próxima semana?</label><textarea class="field" id="revNext"></textarea><button class="btn primary" onclick="saveReview()">Guardar revisión · +15 XP</button></div><div class="card span-5"><h3>Hitos de la temporada</h3><div id="milestoneList"></div><div class="samurai-step"><b>Regla de reinicio</b><p>Si fallas un día, no compensas ni te castigas. Retomas con la siguiente sesión. La habilidad es volver.</p></div></div></div></section>
+:root{--bg:#0b1422;--p1:#132238;--p2:#1a2d47;--ink:#f3f0e9;--mut:#9fb0c3;--line:#2a3c55;--gold:#e2bd6d;--gold2:#f6dc9c;--ok:#4fd18b;--bad:#f06b6b;--r:22px;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;overscroll-behavior:none}
+body{background:radial-gradient(120% 60% at 80% -10%,#24406a 0,transparent 55%),var(--bg);min-height:100vh;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:560px;margin:auto;padding:calc(14px + var(--st)) 16px calc(100px + var(--sb))}
+.scr{display:none;animation:fade .25s ease}.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Cabecera de nivel */
+.hud{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),#22344d 0);flex:none;box-shadow:0 0 24px #e2bd6d33}
+.ring>div{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;line-height:1}
+.ring b{font-size:22px}.ring small{display:block;font-size:9px;color:var(--mut);letter-spacing:.1em}
+.hud .mid{flex:1;min-width:0}.hud .title{font-weight:800;font-size:18px}.hud .sub{color:var(--mut);font-size:13px}
+.xpbar{height:10px;border-radius:9px;background:#22344d;overflow:hidden;margin:6px 0 3px}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a45,var(--gold2));border-radius:9px;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.pills{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{display:flex;align-items:center;gap:5px;background:var(--p1);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-weight:800;font-size:15px}
+/* Tarjetas */
+.card{background:linear-gradient(160deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.h{font-size:20px;font-weight:800;margin:4px 0 2px}.mut{color:var(--mut);font-size:14px}
+/* Botón principal */
+.play{display:block;width:100%;border-radius:26px;padding:22px 18px;background:linear-gradient(180deg,#f2cf7f,#c9973f);color:#1b1306;text-align:left;box-shadow:0 7px 0 #8a6424,0 14px 30px #c9973f44;margin:4px 0 18px;position:relative;transition:transform .08s}
+.play:active{transform:translateY(5px);box-shadow:0 2px 0 #8a6424}
+.play .big{font-size:26px;font-weight:900;letter-spacing:-.02em}.play .sm{font-weight:700;opacity:.8;font-size:14px}
+.play .go{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:40px}
+.play.done{background:linear-gradient(180deg,#5fdc9a,#2f9e63);box-shadow:0 7px 0 #1d6b41;color:#06200f}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.btn2{border-radius:20px;padding:14px;background:var(--p1);border:1px solid var(--line);text-align:left;box-shadow:0 5px 0 #0a1424;transition:transform .08s}
+.btn2:active{transform:translateY(4px);box-shadow:0 1px 0 #0a1424}
+.btn2 .e{font-size:26px}.btn2 b{display:block;font-size:16px}.btn2 span{font-size:12px;color:var(--mut)}
+/* Misiones reales */
+.quest{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.quest:first-of-type{border-top:0}
+.quest .qi{font-size:24px;width:32px;text-align:center}.quest .qt{flex:1;font-size:15px}
+.chk{width:46px;height:46px;border-radius:14px;border:2px solid var(--line);font-size:22px;display:grid;place-items:center;flex:none;transition:all .2s}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#06200f;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.gymbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:10px 14px;border-radius:14px;background:#0e1b2c;border:1px solid var(--line);font-weight:700;font-size:14px}
+.chip:active{transform:scale(.95)}
+.bar{height:12px;border-radius:9px;background:#0e1b2c;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c99a45,var(--gold2));border-radius:9px;transition:width .6s}
+.claim{margin-top:10px;width:100%;padding:12px;border-radius:14px;background:var(--ok);color:#06200f;font-weight:900;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}
+/* Mapa */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:20px;padding:14px;background:var(--p1);border:1px solid var(--line);text-align:left;box-shadow:0 5px 0 #0a1424}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 #0a1424}
+.tile .e{font-size:30px}.tile b{display:block;margin-top:4px}.tile .lv{font-size:12px;color:var(--mut)}
+/* Barra inferior */
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#0b1422f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--sb));z-index:20}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0}
+.tabs button span{font-size:24px;filter:grayscale(1) opacity(.6);transition:all .2s}
+.tabs button.on{color:var(--gold)}.tabs button.on span{filter:none;transform:scale(1.12)}
+/* Sesión de juego */
+.ov{position:fixed;inset:0;background:var(--bg);z-index:40;display:none;flex-direction:column;padding:calc(12px + var(--st)) 16px calc(16px + var(--sb))}
+.ov.on{display:flex;animation:fade .2s}
+.top{display:flex;align-items:center;gap:12px}
+.x{width:40px;height:40px;border-radius:12px;background:var(--p1);font-size:20px;color:var(--mut)}
+.prog{flex:1;height:14px;border-radius:9px;background:#22344d;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fbf7f,#7ef0b0);border-radius:9px;transition:width .4s}
+.combo{font-weight:900;color:#ffb347;min-width:52px;text-align:right;font-size:17px}
+.combo.hot{animation:pop .3s}
+.stage{flex:1;overflow:auto;padding:22px 6px 10px;display:flex;flex-direction:column}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.12em;padding:6px 10px;border-radius:99px;background:#ffffff10;align-self:flex-start}
+.qtxt{font-size:23px;font-weight:800;line-height:1.25;margin:16px 0 18px;letter-spacing:-.01em}
+.ltxt{font-size:19px;line-height:1.5;color:#dbe3ec;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.opt{width:100%;text-align:left;padding:16px;border-radius:18px;background:var(--p1);border:2px solid var(--line);font-size:17px;font-weight:600;box-shadow:0 4px 0 #0a1424;transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1424}
+.opt.ok{background:#173f2c;border-color:var(--ok);animation:popsm .35s}
+@keyframes popsm{0%{transform:scale(.97)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.opt.bad{background:#47202a;border-color:var(--bad);animation:shake .4s}
+.opt.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{border-radius:18px;padding:14px 16px;margin-top:12px;font-size:15px;animation:fade .25s}
+.fb.ok{background:#173f2c;border:1px solid #2f7a54}.fb.bad{background:#47202a;border:1px solid #8a3b47}
+.fb b{display:block;font-size:17px;margin-bottom:2px}
+.cta{width:100%;padding:18px;border-radius:20px;background:linear-gradient(180deg,#f2cf7f,#c9973f);color:#1b1306;font-weight:900;font-size:19px;box-shadow:0 6px 0 #8a6424;margin-top:14px}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #8a6424}
+.cta.green{background:linear-gradient(180deg,#5fdc9a,#2f9e63);box-shadow:0 6px 0 #1d6b41;color:#06200f}
+.cta.ghost{background:var(--p1);color:var(--ink);box-shadow:0 6px 0 #0a1424;border:1px solid var(--line)}
+.center{text-align:center;margin:auto 0}
+.huge{font-size:72px;line-height:1;margin:10px 0}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stats3 div{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stats3 b{display:block;font-size:24px}.stats3 span{font-size:11px;color:var(--mut)}
+.timer{font-size:22px;font-weight:900;min-width:52px;text-align:right}
+/* Pop-ups */
+.modal{position:fixed;inset:0;background:#050a12d9;z-index:60;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex;animation:fade .2s}
+.mbox{background:linear-gradient(160deg,#1f3655,#121f33);border:1px solid #806c45;border-radius:28px;padding:26px 20px;text-align:center;width:100%;max-width:380px;animation:pop .4s}
+.chest{font-size:96px;display:inline-block;animation:wobble 1s infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.float{position:fixed;z-index:80;font-weight:900;font-size:26px;color:var(--gold2);text-shadow:0 2px 10px #000;pointer-events:none;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:90;pointer-events:none;border-radius:2px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;top:calc(14px + var(--st));transform:translateX(-50%);background:#1f3655;border:1px solid #806c45;border-radius:16px;padding:12px 16px;z-index:95;font-weight:800;display:none;max-width:90%;text-align:center}
+.toast.on{display:block;animation:fade .25s}
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ach div{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:11px;color:var(--mut)}
+.ach div i{display:block;font-style:normal;font-size:28px;filter:grayscale(1) opacity(.35)}
+.ach div.on{border-color:#806c45;color:var(--ink)}.ach div.on i{filter:none}
+.set{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);width:100%;text-align:left;font-size:16px}
+.set:first-of-type{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HUD de nivel: siempre lo primero -->
+  <div class="hud" id="hud">
+    <div class="ring" id="ring"><div><b id="lvl">1</b><small>NIVEL</small></div></div>
+    <div class="mid"><div class="title" id="ttl">Iniciado</div><div class="xpbar"><i id="xpbar"></i></div><div class="sub" id="xpnext">0 / 100 XP</div></div>
+    <div class="pills"><div class="pill">🔥 <span id="streak">0</span></div><div class="pill">⚡ <span id="xp">0</span></div></div>
+  </div>
 
-<section class="view" id="gym"><div class="section-head"><div><div class="eyebrow">Fuerza y consistencia</div><h2>Gym Lab.</h2><p>Entrena 3–4 días por semana. Registra sesiones y observa tu progresión.</p></div><span class="pill">3–4 SESIONES / SEMANA</span></div>
-<div class="grid"><div class="card span-5"><h3>Registrar entrenamiento</h3><label class="tiny">Tipo de sesión</label><select class="field" id="gymType"><option>Tren superior</option><option>Tren inferior</option><option>Full body</option><option>Push</option><option>Pull</option><option>Cardio / movilidad</option><option>Otro</option></select><label class="tiny">Ejercicios y resultados</label><textarea class="field" id="gymDetails" placeholder="Ej. Press banca · 3×8 · 60 kg&#10;Sentadilla · 3×10 · 50 kg"></textarea><label class="tiny">Sensación / energía</label><select class="field" id="gymFeeling"><option>Muy bien</option><option>Bien</option><option>Normal</option><option>Cansado</option></select><button class="btn primary" onclick="addGym()">Guardar entrenamiento · +15 XP</button></div>
-<div class="card span-7"><h3>Historial de entrenamientos</h3><div id="gymHistory"><div class="empty">Registra tu primera sesión para empezar a medir tu constancia.</div></div></div>
-<div class="card span-12"><h3>Objetivo semanal</h3><p class="muted">Objetivo recomendado: 3 sesiones como base y una cuarta opcional. Prioriza técnica, recuperación y progresión gradual.</p><div class="progress"><i id="gymProgress" style="width:0%"></i></div><p class="tiny" id="gymCount">0 de 3 sesiones esta semana</p></div></div></section>
-<section class="view" id="academy"><div class="section-head"><div><div class="eyebrow">Aprendizaje aplicado</div><h2>AI Academy.</h2><p>Un itinerario desde fundamentos hasta agentes y automatización. Cada módulo termina con una aplicación real.</p></div><span class="pill">TODO LO ANTERIOR</span></div>
-<div class="grid"><div class="card span-8"><h3>Tu ruta de aprendizaje</h3><div id="aiModules"></div></div><div class="card span-4"><div class="tag">Regla de aplicación</div><h3>No acumules tutoriales.</h3><p class="muted">Por cada concepto que aprendas, crea un ejemplo, prueba una herramienta o diseña una mejora real de un proceso.</p><div class="samurai-step"><b>Aprende → Prueba → Mide → Mejora</b><p>El objetivo es aplicar IA con criterio, no utilizar herramientas por moda.</p></div></div><div class="card span-12"><h3>Laboratorio de ideas IA</h3><label class="tiny">Proceso o problema que quieres mejorar</label><input class="field" id="aiProblem" placeholder="Ej. Preparar un informe semanal de resultados"><label class="tiny">Posible solución con IA</label><textarea class="field" id="aiSolution" placeholder="Qué automatizarías, qué datos usarías y qué resultado esperas..."></textarea><button class="btn primary" onclick="saveAIidea()">Guardar experimento · +10 XP</button><div id="aiIdeas"></div></div></div></section>
-<section class="view" id="rewards"><div class="section-head"><div><div class="eyebrow">Progreso visible</div><h2>Rewards & Arena.</h2><p>Combina logros, competición contigo mismo y recompensas elegidas por ti.</p></div></div>
-<div class="grid"><div class="card span-6"><h3>Logros desbloqueables</h3><div id="badges"></div></div><div class="card span-6"><h3>Tu recompensa personal</h3><p class="muted">Elige recompensas sanas y realistas. No conviertas el descanso, la comida o necesidades básicas en premios condicionados.</p><label class="tiny">Recompensa por completar 7 días de compromiso</label><input class="field" id="reward7" placeholder="Ej. una experiencia, una actividad especial..."><label class="tiny">Recompensa por completar la temporada de 30 días</label><input class="field" id="reward30" placeholder="Ej. una escapada o algo que disfrutes"><button class="btn primary" onclick="saveRewards()">Guardar mis recompensas</button><p class="tiny" id="rewardSaved"></p></div><div class="card span-12"><h3>Desafío de temporada</h3><p class="muted">Tu rival eres tú mismo: supera tu mejor semana de constancia, no una racha perfecta.</p><div class="row"><span>XP acumulada</span><b class="gold" id="arenaXP">0 XP</b></div><div class="progress"><i id="arenaBar" style="width:0%"></i></div><p class="tiny">Objetivo de temporada: 300 XP. Los puntos premian el esfuerzo registrado, no definen tu valor personal.</p></div></div></section>
+  <!-- JUGAR -->
+  <section class="scr on" id="s-play">
+    <button class="play" id="playBtn" onclick="startDaily()"><div class="sm" id="playSm">MISIÓN DEL DÍA · ~5 MIN</div><div class="big" id="playBig">¡A jugar!</div><div class="sm" id="playFocus"></div><div class="go">▶</div></button>
+    <div class="row2">
+      <button class="btn2" onclick="startQuick()"><div class="e">⚡</div><b>Rápida 2 min</b><span>Para días sin energía</span></button>
+      <button class="btn2" onclick="startReview()"><div class="e">🧠</div><b>Repasos <span id="dueN">0</span></b><span id="dueTxt">Al día</span></button>
+    </div>
+    <div class="card"><div class="lbl">Misiones en la vida real · +15 XP</div><div id="quests"></div></div>
+    <div class="card"><div class="lbl">🏋️ Gimnasio esta semana</div><div class="h" id="gymTxt">0 / 3</div><div class="bar"><i id="gymBar"></i></div><div class="gymbtns" id="gymBtns"></div></div>
+    <div class="card"><div class="lbl">🎯 Reto semanal</div><div class="h">Juega 5 días esta semana</div><div class="mut" id="wkTxt">0 / 5 días · premio 100 XP</div><div class="bar"><i id="wkBar"></i></div><div id="wkClaim"></div></div>
+  </section>
 
-<section class="view" id="feedback"><div class="section-head"><div><div class="eyebrow">Co-diseño continuo</div><h2>Feedback & mejoras.</h2><p>Tu experiencia real es la especificación de la siguiente versión.</p></div></div><div class="grid"><div class="card span-7"><h3>Cuéntame cómo mejorar ALEX</h3><label class="tiny">Tipo de feedback</label><select class="field" id="fbType"><option>Interfaz / diseño</option><option>Funcionalidad que falta</option><option>Algo no funciona</option><option>Contenido / retos</option><option>Motivación / dificultad</option><option>Idea nueva</option></select><label class="tiny">¿Qué ocurre y qué te gustaría?</label><textarea class="field" id="fbText" placeholder="Ej. Me cuesta encontrar el reto del día. Quiero que..."></textarea><label class="tiny">Prioridad</label><select class="field" id="fbPriority"><option>Normal</option><option>Alta</option><option>Crítica</option></select><div class="actions"><button class="btn primary" onclick="addFeedback()">Guardar feedback</button><button class="btn" onclick="exportFeedback()">Exportar informe para ChatGPT</button></div><p class="tiny">Exporta el informe y adjúntalo en nuestra conversación. Así podré revisar los comentarios y preparar una nueva versión. La app no se conecta automáticamente a ChatGPT.</p></div><div class="card span-5"><h3>Feedback registrado</h3><div id="feedbackList"><div class="empty">Aún no has enviado comentarios.</div></div><h3 style="margin-top:22px">Qué necesito de ti para afinarlo</h3><ul class="tiny"><li>Tu rutina real de gimnasio y días disponibles.</li><li>Hora habitual a la que puedes hacer los 15 minutos.</li><li>Temas profesionales de IA que más te interesan.</li><li>Libros o temas que quieres aprender.</li><li>Qué tipo de recompensas te motivan sin generar presión.</li></ul></div><div class="card span-12"><h3>Recordatorio diario</h3><p class="muted">La app local no puede garantizar una notificación cuando está cerrada en iPhone. Podemos programar un recordatorio diario de ChatGPT; dime la hora exacta y lo configuramos. Mientras la app esté abierta, puedes usar una alarma del dispositivo como respaldo.</p><h3>Datos y privacidad</h3><p class="muted">Tus datos se guardan localmente en este navegador. No se envían a ningún servidor. Exporta una copia de seguridad antes de borrar datos del navegador o cambiar de dispositivo.</p><div class="actions"><button class="btn" onclick="exportBackup()">Exportar copia completa</button><label class="btn" for="importFile">Importar copia</label><input type="file" id="importFile" accept="application/json" hidden onchange="importBackup(event)"><button class="btn" onclick="resetApp()">Reiniciar datos</button></div></div></div></section>
-</main><div class="footer">ALEX 2.0 · V3 · Construido para evolucionar contigo · Tus datos permanecen en tu dispositivo</div></div><div class="toast" id="toast"></div>
+  <!-- MAPA -->
+  <section class="scr" id="s-map">
+    <div class="lbl" style="margin-bottom:10px">Tus 8 áreas · toca para entrenar una</div>
+    <div class="grid2" id="map"></div>
+  </section>
+
+  <!-- ARENA -->
+  <section class="scr" id="s-arena">
+    <div class="card center" style="padding:26px 16px">
+      <div class="lbl">Arena · Contrarreloj</div>
+      <div class="huge">⚔️</div>
+      <div class="h">60 segundos. Máximos aciertos.</div>
+      <p class="mut">Compite contra tu récord. +3 XP por acierto.</p>
+      <div class="stats3"><div><b id="arBest">0</b><span>Récord</span></div><div><b id="arRank">—</b><span>Rango</span></div><div><b id="arNext">5</b><span>Siguiente</span></div></div>
+      <button class="cta" onclick="startArena()">ENTRAR EN LA ARENA</button>
+    </div>
+    <div class="card"><div class="lbl">Rangos</div><p class="mut" style="margin:6px 0 0">🥉 Bronce 0–4 · 🥈 Plata 5–9 · 🥇 Oro 10–14 · 💎 Diamante 15–19 · 👑 Leyenda 20+</p></div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="scr" id="s-me">
+    <div class="stats3" style="margin-top:0"><div><b id="mDays">0</b><span>Días jugados</span></div><div><b id="mMast">0</b><span>Cartas dominadas</span></div><div><b id="mAcc">—</b><span>Precisión</span></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:10px">Logros</div><div class="ach" id="ach"></div></div>
+    <div class="card">
+      <button class="set" onclick="toggleSound()"><span>🔊 Sonido</span><b id="sndTxt">Activado</b></button>
+      <button class="set" onclick="exportBackup()"><span>💾 Guardar copia de seguridad</span><b>›</b></button>
+      <button class="set" onclick="document.getElementById('imp').click()"><span>📥 Restaurar copia</span><b>›</b></button>
+      <button class="set" onclick="location.href='classic.html'"><span>📜 Modo clásico (notas, Samurái, feedback)</span><b>›</b></button>
+      <input type="file" id="imp" accept="application/json,.json" hidden onchange="importBackup(event)">
+    </div>
+    <p class="mut" style="text-align:center">ALEX 2.0 · v4.0 · progreso guardado en este dispositivo</p>
+  </section>
+</div>
+
+<nav class="tabs">
+  <button class="on" data-s="play" onclick="tab('play')"><span>🎮</span>Jugar</button>
+  <button data-s="map" onclick="tab('map')"><span>🗺️</span>Mapa</button>
+  <button data-s="arena" onclick="tab('arena')"><span>⚔️</span>Arena</button>
+  <button data-s="me" onclick="tab('me')"><span>🏅</span>Perfil</button>
+</nav>
+
+<div class="ov" id="ov">
+  <div class="top"><button class="x" onclick="quitSession()">✕</button><div class="prog"><i id="prog"></i></div><div class="combo" id="combo"></div></div>
+  <div class="stage" id="stage"></div>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="content.js"></script>
 <script>
+'use strict';
 const KEY='alex20_v2_state';
-const areas=[['INT','Memoria e inteligencia','Aprender, recordar, leer, cultura general y pensamiento crítico.'],['ORI','Orientación y autonomía','Ubicación espacial, calles, rutas y desenvolverte con seguridad.'],['DIS','Autodisciplina','Cumplir compromisos, gestionar distracciones y volver después de fallar.'],['FIS','Gimnasio y condición física','Entrenar 3–4 días, progresar y cuidar tu energía.'],['SOC','Comunicación y carisma','Escuchar, conversar, contar historias y conectar.'],['REL','Relaciones y vida social','Cuidar amistades, pareja y proponer experiencias compartidas.'],['AUT','Autoconocimiento','Emociones, autoestima, intención y actuar por ti mismo.'],['PRO','Desarrollo profesional e IA','Aplicar IA, automatización, liderazgo y pensamiento estratégico.']];
-const days=[['Lunes','Memoria e inteligencia','Recuperación activa, lectura y cultura.'],['Martes','Comunicación y carisma','Escucha, preguntas y storytelling.'],['Miércoles','Orientación y autonomía','Mapas, rutas y memoria espacial.'],['Jueves','Desarrollo profesional e IA','Explorar y aplicar una herramienta.'],['Viernes','Autoconocimiento y disciplina','Reflexión y misión personal.'],['Sábado','Relaciones y entretenimiento','Pareja, amigos y experiencias.'],['Domingo','Revisión y competición','Repaso, puntuación y planificación.']];
-const prompts=['¿Qué experiencia te ha cambiado la forma de ver algo?','¿Qué habilidad te gustaría dominar y por qué?','¿Qué decisión pequeña tuvo un impacto grande en tu vida?','¿Qué lugar recomendarías visitar y qué lo hace especial?','¿Qué has aprendido recientemente que te haya sorprendido?','¿Qué valoras más en una amistad?','¿Qué harías si tuvieras un día completamente libre?','¿Qué opinión has cambiado con el tiempo?','¿Qué proyecto te gustaría empezar si no tuvieras miedo a equivocarte?','¿Qué hábito te ha aportado más de lo que esperabas?'];
-let S=load();
+const TITLES=['Iniciado','Aprendiz','Constante','Disciplinado','Guerrero','Estratega','Samurái','Maestro','Sensei','Leyenda'];
+const INTERVALS=[1,1,3,7,14,30,60];
+const FOCUS=['CUL','MEM','COM','ORI','IA','AUT','REL']; // domingo..sábado
+const CARD=Object.fromEntries(CARDS.map(c=>[c[0],{id:c[0],a:c[1],t:c[2],l:c[3],q:c[4],o:c[5],e:c[6]}]));
+const SC=SCENARIOS.map(s=>({id:s[0],a:s[1],q:s[2],o:s[3],e:s[4]}));
+
+// ───── Datos (compatibles con versiones anteriores) ─────
 function fresh(){return {xp:0,days:{},memories:[],feedback:[],relations:[],reviews:[],samurai:[],ideas:[],stories:[],selfActions:[],tasks:{},notes:{},gym:[],aiIdeas:[],aiDone:[],rewards:{},created:new Date().toISOString()}}
-function normalize(x){const ARR=['memories','feedback','relations','reviews','samurai','ideas','stories','selfActions','gym','aiIdeas','aiDone'];let b=fresh();if(!x||typeof x!=='object')return b;let o=Object.assign(b,x);ARR.forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['days','tasks','notes','rewards'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});Object.keys(o.days).forEach(k=>{let d=o.days[k];if(!d||typeof d!=='object')d=o.days[k]={};d.tasks=d.tasks||{};d.notes=d.notes||{}});o.memories.forEach(m=>{if(!Array.isArray(m.reviews))m.reviews=[]});o.xp=Number(o.xp)||0;return o}
-function fromV1(v){let o=fresh();o.xp=Number(v.xp)||0;o.legacyV1=v;(v.learn||[]).forEach(l=>o.memories.push({id:l.id||Date.now()+Math.random(),title:l.title||'',body:l.body||'',example:l.use||'',date:l.created||today(),reviews:Array.isArray(l.reviews)?l.reviews:[]}));(v.feedback||[]).forEach(f=>o.feedback.push({type:f.type||'Feedback',priority:'v1',text:f.text||'',date:f.date||''}));Object.keys(v.daily||{}).forEach(k=>{let d=v.daily[k]||{};if(Object.values(d).some(Boolean))o.days[k]={tasks:{v1:true},notes:{}}});return o}
-function load(){try{let raw=localStorage.getItem(KEY);if(raw)return normalize(JSON.parse(raw));let v1=localStorage.getItem('alex20_state_v1');if(v1){let o=fromV1(JSON.parse(v1));localStorage.setItem(KEY,JSON.stringify(o));return normalize(o)}}catch(e){console.error(e);try{let r=localStorage.getItem(KEY);if(r&&!localStorage.getItem(KEY+'_rescue'))localStorage.setItem(KEY+'_rescue',r)}catch(_){}}return fresh()}
+function gfresh(){return {cards:{},area:{},seenSc:[],quests:{},chest:{},comeback:{},weekly:{},ach:[],last:null,arenaBest:0,sound:true,stats:{answers:0,correct:0,sessions:0,bestCombo:0}}}
+function normalize(x){const ARR=['memories','feedback','relations','reviews','samurai','ideas','stories','selfActions','gym','aiIdeas','aiDone'];let o=Object.assign(fresh(),(x&&typeof x==='object')?x:{});ARR.forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['days','tasks','notes','rewards'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});Object.keys(o.days).forEach(k=>{let d=o.days[k];if(!d||typeof d!=='object')d=o.days[k]={};d.tasks=d.tasks||{};d.notes=d.notes||{}});o.xp=Number(o.xp)||0;let g=Object.assign(gfresh(),o.game&&typeof o.game==='object'?o.game:{});g.stats=Object.assign(gfresh().stats,g.stats||{});['cards','area','quests','chest','comeback','weekly'].forEach(k=>{if(!g[k]||typeof g[k]!=='object')g[k]={}});['seenSc','ach'].forEach(k=>{if(!Array.isArray(g[k]))g[k]=[]});o.game=g;return o}
+function load(){try{let r=localStorage.getItem(KEY);if(r)return normalize(JSON.parse(r))}catch(e){try{let r=localStorage.getItem(KEY);if(r&&!localStorage.getItem(KEY+'_rescue'))localStorage.setItem(KEY+'_rescue',r)}catch(_){}}return normalize(null)}
+let S=load();const G=()=>S.game;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar. Haz una copia.')}}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar. Exporta una copia.')}render()}
+
+// ───── Fechas (hora local) ─────
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function today(){return dkey(new Date())}
-function dayData(){return S.days[today()]||(S.days[today()]={tasks:{},notes:{}})}
-function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2300)}
-function xp(n){S.xp=(S.xp||0)+n;save();toast('+'+n+' XP · Buen trabajo')}
-function levelInfo(){let thresholds=[0,100,250,450,700,1000],names=['Iniciando','Constante','Disciplinado','Autónomo','Imparable','Maestro'];let i=0;for(let j=0;j<thresholds.length;j++)if(S.xp>=thresholds[j])i=j;return {i,name:names[i],next:thresholds[Math.min(i+1,thresholds.length-1)],prev:thresholds[i]}}
-function render(){let li=levelInfo();document.getElementById('level').textContent=String(li.i+1).padStart(2,'0');document.getElementById('levelName').textContent=li.name;document.getElementById('xp').textContent=S.xp||0;let ln=document.getElementById('levelNext');if(ln)ln.textContent=li.i===5?'Nivel máximo alcanzado':'Faltan '+(li.next-S.xp)+' XP para el nivel '+(li.i+2);document.getElementById('levelBar').style.width=(li.i===5?100:Math.min(100,(S.xp-li.prev)/(li.next-li.prev)*100))+'%';document.getElementById('done').textContent=Object.values(S.days).reduce((a,d)=>a+Object.values(d.tasks||{}).filter(Boolean).length,0)+(S.selfActions||[]).length;
-let streak=0,dt=new Date(),td=S.days[today()],doneToday=!!(td&&(Object.values(td.tasks||{}).some(Boolean)||td.minimum));if(!doneToday)dt.setDate(dt.getDate()-1);for(let i=0;i<365;i++){let k=dkey(dt),d=S.days[k];if(d&&(Object.values(d.tasks||{}).some(Boolean)||d.minimum)){streak++;dt.setDate(dt.getDate()-1)}else break}document.getElementById('streak').textContent=streak;let sh=document.getElementById('streakHint');if(sh)sh.textContent=doneToday?'Hoy ya cuenta':(streak?'Haz 2 min hoy y sigue sumando':'Cada vuelta suma');
-document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('todayStamp').textContent=today();
-renderAreas();renderWeek();renderMilestones();renderMemories();renderRelations();renderFeedback();renderSchedule();renderGym();renderAI();renderBadges();syncToday()}
-function renderAreas(){let h=areas.map(a=>`<div class="area"><div class="area-icon">${a[0]}</div><div class="area-content"><b>${a[1]}</b><p>${a[2]}</p></div></div>`).join('');document.getElementById('homeAreas').innerHTML=h;document.getElementById('allAreas').innerHTML=h}
-function renderWeek(){let now=new Date(),day=now.getDay(),mon=new Date(now);mon.setDate(now.getDate()-(day===0?6:day-1));let names=['L','M','X','J','V','S','D'];document.getElementById('weekGrid').innerHTML=names.map((n,i)=>{let d=new Date(mon);d.setDate(mon.getDate()+i);let k=dkey(d),v=S.days[k],done=v&&(Object.values(v.tasks||{}).some(Boolean)||v.minimum);return `<div class="day"><b>${n}</b><span>${done?'✓':'·'}</span><small>${d.getDate()}</small></div>`}).join('')}
-function renderSchedule(){document.getElementById('schedule').innerHTML=days.map((d,i)=>`<div class="area"><div class="area-icon">${['01','02','03','04','05','06','07'][i]}</div><div class="area-content"><b>${d[0]} · ${d[1]}</b><p>${d[2]}</p></div></div>`).join('')}
-function renderMilestones(){let ms=[['Días 1–7','Construir el hábito'],['Días 8–14','Entrenar la memoria'],['Días 15–21','Aplicar conocimientos'],['Días 22–30','Ganar autonomía']];document.getElementById('milestones').innerHTML=ms.map((m,i)=>`<div class="samurai-step"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');document.getElementById('milestoneList').innerHTML=ms.map(m=>`<div class="feedback-item"><b>${m[0]}</b><div class="tiny">${m[1]}</div></div>`).join('')}
-function syncToday(){let d=dayData(),keys=['learn','recall','apply'];keys.forEach(k=>{let el=document.getElementById(k+'Done');if(el)el.checked=!!d.tasks[k]});['learnText','recallText','applyText'].forEach((id,i)=>{let el=document.getElementById(id);if(el)el.value=d.notes[['learn','recall','apply'][i]]||''});let count=keys.filter(k=>d.tasks[k]).length;document.getElementById('todayProgress').style.width=(count/3*100)+'%';document.getElementById('todayProgressText').textContent=count+' de 3 bloques completados';let wd=(new Date().getDay()+6)%7,focus=days[wd];document.getElementById('focusTitle').textContent=focus[1];document.getElementById('focusDesc').textContent=focus[2];document.getElementById('focusDay').textContent=focus[0].toUpperCase()}
-function toggleTask(k,v){let d=dayData();d.tasks[k]=v;if(v&&!d.tasks[k+'_xp']){d.tasks[k+'_xp']=true;S.xp+=10}else if(!v&&d.tasks[k+'_xp']){d.tasks[k+'_xp']=false;S.xp=Math.max(0,S.xp-10)}save()}
-function saveTodayNotes(){let d=dayData();['learn','recall','apply'].forEach(k=>{let id={learn:'learnText',recall:'recallText',apply:'applyText'}[k];d.notes[k]=document.getElementById(id).value});save();toast('Sesión guardada')}
-function completeMinimum(){let d=dayData();if(!d.minimum){d.minimum=true;S.xp+=5;save();toast('Versión mínima completada · +5 XP')}else toast('Ya registraste tu mínimo de hoy')}
-function saveSelfAction(){let v=document.getElementById('selfAction').value.trim();if(!v)return toast('Escribe primero tu acción');S.selfActions.push({date:today(),text:v});S.xp+=5;document.getElementById('selfAction').value='';save();toast('Misión personal registrada · +5 XP')}
-function addMemory(){let title=document.getElementById('memTitle').value.trim(),body=document.getElementById('memBody').value.trim();if(!title||!body)return toast('Añade concepto y explicación');S.memories.unshift({id:Date.now(),title,body,example:document.getElementById('memExample').value,date:today(),reviews:[]});S.xp+=5;['memTitle','memBody','memExample'].forEach(x=>document.getElementById(x).value='');save();toast('Aprendizaje guardado · +5 XP')}
-function renderMemories(){let el=document.getElementById('memoryList');if(!S.memories.length){el.innerHTML='<div class="empty">Todavía no tienes fichas. Guarda tu primer aprendizaje.</div>';return}el.innerHTML=S.memories.map(m=>`<details><summary>${esc(m.title)} <span class="tiny">· ${m.date}</span></summary><p>${esc(m.body)}</p><p class="tiny">Aplicación: ${esc(m.example||'Sin añadir')}</p><button class="btn" onclick="reviewMemory(${m.id})">He repasado sin mirar · +3 XP</button><p class="tiny">Repasos registrados: ${(m.reviews||[]).length}</p></details>`).join('')}
-function reviewMemory(id){let m=S.memories.find(x=>x.id===id);if(!m)return;m.reviews.push(today());S.xp+=3;save();toast('Repaso registrado · +3 XP')}
-function addFeedback(){let text=document.getElementById('fbText').value.trim();if(!text)return toast('Escribe tu comentario');S.feedback.unshift({type:document.getElementById('fbType').value,priority:document.getElementById('fbPriority').value,text,date:today()});document.getElementById('fbText').value='';save();toast('Feedback guardado')}
-function renderFeedback(){let el=document.getElementById('feedbackList');el.innerHTML=S.feedback.length?S.feedback.map(f=>`<div class="feedback-item"><b>${esc(f.type)} · ${esc(f.priority)}</b><div class="tiny">${f.date}</div><p>${esc(f.text)}</p></div>`).join(''):'<div class="empty">Aún no has enviado comentarios.</div>'}
-function exportFeedback(){let data={app:'ALEX 2.0',version:'2.0',exported:new Date().toISOString(),feedback:S.feedback,stats:{xp:S.xp,days:Object.keys(S.days).length},prompt:'Analiza este feedback y propón mejoras para la siguiente versión de ALEX 2.0. Conserva los datos y la filosofía del sistema.'};download('ALEX_feedback_'+today()+'.json',JSON.stringify(data,null,2),'application/json');toast('Informe preparado para compartir')}
+function addDays(k,n){let [y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n))}
+function diffDays(a,b){let [y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.split('-').map(Number);return Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/864e5)}
+function weekStart(){let d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)}
+function dayData(k){k=k||today();return S.days[k]||(S.days[k]={tasks:{},notes:{}})}
+function active(d){return !!(d&&(Object.values(d.tasks||{}).some(Boolean)||d.minimum))}
+function hash(s){let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+
+// ───── Niveles ─────
+function need(L){return 50*(L-1)*L}
+function levelOf(xp){let L=1;while(xp>=need(L+1))L++;return L}
+function title(L){return TITLES[Math.min(L-1,TITLES.length-1)]}
+function streak(){let s=0,d=new Date();if(!active(S.days[today()]))d.setDate(d.getDate()-1);for(let i=0;i<1000;i++){if(active(S.days[dkey(d)])){s++;d.setDate(d.getDate()-1)}else break}return s}
+
+// ───── Sonido ─────
+let AC=null;
+function tone(f,t,dur,type){if(!G().sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+t+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+dur);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+dur+.02)}catch(e){}}
+const SFX={ok(){tone(660,0,.12);tone(990,.08,.18)},bad(){tone(200,0,.25,'triangle')},tap(){tone(520,0,.06)},lvl(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25))},chest(){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.2,'triangle'))},combo(){tone(880,0,.08);tone(1320,.06,.12)}};
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+// ───── Efectos ─────
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),2400)}
+function floatXP(n,el){let r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0},f=document.createElement('div');f.className='float';f.textContent='+'+n+' XP';f.style.left=(r.left+r.width/2-40)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function confetti(n){let cs=['#e2bd6d','#4fd18b','#8eb4d8','#f06b6b','#b49ae0','#f6dc9c'];for(let i=0;i<(n||60);i++){let c=document.createElement('div');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.animationDelay=Math.random()*.5+'s';c.style.animationDuration=(1.6+Math.random()*1.2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// ───── XP y actividad ─────
+let pendingLevel=null;
+function gain(n,area,el){let before=levelOf(S.xp);S.xp+=n;if(area)G().area[area]=(G().area[area]||0)+n;if(el)floatXP(n,el);let after=levelOf(S.xp);if(after>before)pendingLevel=after;save()}
+function markDay(minimum){let d=dayData();d.tasks.game=true;if(minimum)d.minimum=true;G().last=today();save()}
+function showLevelUp(){if(!pendingLevel)return false;let L=pendingLevel;pendingLevel=null;SFX.lvl();buzz([30,40,30]);confetti(90);modal(`<div class="huge">⬆️</div><div class="lbl">¡Subes de nivel!</div><div class="h" style="font-size:34px">Nivel ${L}</div><p class="mut">Ahora eres <b style="color:var(--gold)">${title(L)}</b></p><button class="cta" onclick="closeModal()">¡VAMOS!</button>`);return true}
+
+// ───── Repaso espaciado ─────
+function st(id){return G().cards[id]}
+function dueIds(area){let t=today();return Object.keys(G().cards).filter(id=>CARD[id]&&G().cards[id].due<=t&&(!area||CARD[id].a===area)).sort((a,b)=>G().cards[a].due.localeCompare(G().cards[b].due))}
+function grade(id,ok){let c=G().cards[id]||{box:0,due:today(),n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,INTERVALS.length-1)}else c.box=0;c.due=addDays(today(),INTERVALS[c.box]);G().cards[id]=c}
+function unseen(area){return CARDS.map(c=>c[0]).filter(id=>!st(id)&&(!area||CARD[id].a===area))}
+function pickNew(area,n,avoid){let pool=unseen(area).filter(id=>!(avoid||[]).includes(id));if(pool.length<n)pool=pool.concat(unseen().filter(id=>!pool.includes(id)&&!(avoid||[]).includes(id)));if(pool.length<n){let seen=Object.keys(G().cards).filter(id=>CARD[id]&&(!area||CARD[id].a===area)).sort((a,b)=>G().cards[a].box-G().cards[b].box);pool=pool.concat(seen.filter(id=>!pool.includes(id)))}return pool.slice(0,n)}
+function weakArea(except){let codes=Object.keys(AREAS).filter(a=>a!==except);return codes.sort((a,b)=>(G().area[a]||0)-(G().area[b]||0))[0]}
+function pickSc(area){let pool=SC.filter(s=>s.a===area&&!G().seenSc.includes(s.id));if(!pool.length)pool=SC.filter(s=>!G().seenSc.includes(s.id));if(!pool.length)pool=SC;return pool[Math.floor(Math.random()*pool.length)]}
+function mastered(){return Object.values(G().cards).filter(c=>c.box>=4).length}
+
+// ───── Construir partidas ─────
+function focusArea(){return FOCUS[new Date().getDay()]}
+function buildDaily(){let f=focusArea(),n1=pickNew(f,1),n2=pickNew(weakArea(f),1,n1),news=n1.concat(n2);let due=dueIds().filter(id=>!news.includes(id)).slice(0,6);if(!due.length){let n3=pickNew(null,1,news);news=news.concat(n3)}let items=news.map(id=>({k:'learn',id}));items=items.concat(due.map(id=>({k:'quiz',id,rev:1})),news.map(id=>({k:'quiz',id})));items.push({k:'sc',sc:pickSc(f)});return items}
+function buildQuick(){let due=dueIds().slice(0,3);if(due.length>=3)return due.map(id=>({k:'quiz',id,rev:1}));let n=pickNew(focusArea(),1);let items=[{k:'learn',id:n[0]},...due.map(id=>({k:'quiz',id,rev:1})),{k:'quiz',id:n[0]}];return items}
+function buildArea(a){let news=pickNew(a,2).filter(id=>CARD[id].a===a&&!st(id));let due=dueIds(a).slice(0,4);let items=news.map(id=>({k:'learn',id})).concat(due.map(id=>({k:'quiz',id,rev:1})),news.map(id=>({k:'quiz',id})));if(!items.length){let seen=Object.keys(G().cards).filter(id=>CARD[id]&&CARD[id].a===a);items=shuffle(seen).slice(0,4).map(id=>({k:'quiz',id,rev:1}))}let sc=SC.filter(s=>s.a===a);if(sc.length)items.push({k:'sc',sc:sc[Math.floor(Math.random()*sc.length)]});return items}
+
+// ───── Sesión ─────
+let Q=null;
+function startSession(items,mode,area){if(!items.length){toast('Nada pendiente aquí. ¡Prueba la misión del día!');return}SFX.tap();Q={items,i:0,xp:0,ok:0,total:0,combo:0,max:0,mode,area,retried:{}};document.getElementById('ov').classList.add('on');document.body.style.overflow='hidden';step()}
+function startDaily(){startSession(buildDaily(),'daily')}
+function startQuick(){startSession(buildQuick(),'quick')}
+function startReview(){let d=dueIds().slice(0,10);if(!d.length){toast('🧠 Repasos al día. ¡Bien hecho!');return}startSession(d.map(id=>({k:'quiz',id,rev:1})),'review')}
+function startArea(a){startSession(buildArea(a),'area',a)}
+function quitSession(){if(Q&&Q.mode==='arena'){clearInterval(Q.timer)}document.getElementById('ov').classList.remove('on');document.body.style.overflow='';Q=null;renderAll();showLevelUp()}
+function setProg(){document.getElementById('prog').style.width=(Q.i/Q.items.length*100)+'%';let c=document.getElementById('combo');c.textContent=Q.combo>=2?'🔥x'+Q.combo:'';c.classList.remove('hot');void c.offsetWidth;if(Q.combo>=2)c.classList.add('hot')}
+function areaTag(a,label,color){let A=AREAS[a];return `<div class="tag" style="color:${color||A.c}">${A.i} ${label} · ${A.n.toUpperCase()}</div>`}
+function step(){setProg();let it=Q.items[Q.i],el=document.getElementById('stage');if(!it){return finish()}
+  if(it.k==='learn'){let c=CARD[it.id];el.innerHTML=`${areaTag(c.a,'APRENDE')}<div class="qtxt">${esc(c.t)}</div><p class="ltxt">${esc(c.l)}</p><div class="opts"><button class="cta" onclick="learned(this)">¡LO TENGO! +5</button></div>`;return}
+  let q=it.k==='quiz'?CARD[it.id]:it.sc,label=it.k==='sc'?'APLICA':(it.rev?'REPASO':'RECUERDA'),color=it.k==='sc'?'#ffb347':(it.rev?'#8eb4d8':null);
+  let opts=shuffle(q.o.map((t,i)=>({t,ok:i===0})));Q.cur={opts,it,q};
+  el.innerHTML=`${areaTag(q.a,label,color)}<div class="qtxt">${esc(q.q)}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="answer(${i},this)">${esc(o.t)}</button>`).join('')}</div><div id="after"></div>`}
+function learned(b){let c=CARD[Q.items[Q.i].id];if(!st(c.id))G().cards[c.id]={box:0,due:today(),n:0,ok:0};SFX.tap();gain(5,c.a,b);Q.xp+=5;Q.i++;step()}
+function answer(i,btn){let {opts,it,q}=Q.cur,ok=opts[i].ok,bs=[...document.querySelectorAll('.opt')];bs.forEach((b,j)=>{b.onclick=null;if(opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad');else b.classList.add('dim')});
+  let retry=Q.retried[Q.i];Q.total++;G().stats.answers++;
+  if(ok){Q.ok++;G().stats.correct++;Q.combo++;Q.max=Math.max(Q.max,Q.combo);G().stats.bestCombo=Math.max(G().stats.bestCombo,Q.combo);let base=it.k==='sc'?15:10,bonus=Q.combo>=3?5:0;if(retry)base=5;gain(base+bonus,q.a,btn);Q.xp+=base+bonus;Q.combo>=3?SFX.combo():SFX.ok();buzz(15)}
+  else{Q.combo=0;SFX.bad();buzz([40,30,40]);if(!retry){Q.items.push(Object.assign({},it,{retry:1}));Q.retried[Q.items.length-1]=1}}
+  if(it.k==='quiz'&&!retry)grade(it.id,ok);if(it.k==='sc'&&!G().seenSc.includes(q.id))G().seenSc.push(q.id);save();setProg();
+  let msg=ok?(Q.combo>=3?['¡Combo! 🔥','¡Imparable!','¡En racha!'][Q.combo%3]:['¡Correcto!','¡Bien!','¡Eso es!','¡Perfecto!'][Math.floor(Math.random()*4)]):'Casi. Volverá al final 🔁';
+  if(!ok&&retry)msg='Casi. Lo repasarás mañana';
+  document.getElementById('after').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${msg}</b>${esc(q.e)}</div><button class="cta ${ok?'green':''}" onclick="Q.i++;step()">CONTINUAR</button>`;
+  document.getElementById('after').scrollIntoView({behavior:'smooth',block:'end'})}
+function finish(){document.getElementById('prog').style.width='100%';let acc=Q.total?Math.round(Q.ok/Q.total*100):100;G().stats.sessions++;markDay(Q.mode==='quick');
+  let chest=Q.mode==='daily'&&!G().chest[today()];
+  document.getElementById('stage').innerHTML=`<div class="center"><div class="huge">${acc>=80?'🏆':acc>=50?'⭐':'💪'}</div><div class="lbl">${Q.mode==='daily'?'Misión del día completada':Q.mode==='quick'?'Versión rápida hecha · la racha sigue':'Entrenamiento completado'}</div><div class="h" style="font-size:30px">+${Q.xp} XP</div>
+  <div class="stats3"><div><b>${acc}%</b><span>Precisión</span></div><div><b>🔥${Q.max}</b><span>Mejor combo</span></div><div><b>${streak()}</b><span>Racha</span></div></div>
+  ${chest?`<button class="cta" onclick="openChest()">🎁 ABRIR COFRE</button>`:`<button class="cta green" onclick="quitSession()">CONTINUAR</button>`}</div>`;
+  confetti(acc>=80?70:35);SFX.lvl();checkAch()}
+function openChest(){let r=[15,20,25,30,40,50][Math.floor(Math.random()*6)];G().chest[today()]=r;gain(r,null);SFX.chest();buzz([20,30,20]);confetti(100);
+  document.getElementById('stage').innerHTML=`<div class="center"><div class="chest" style="animation:pop .5s">💰</div><div class="lbl">Cofre diario</div><div class="h" style="font-size:40px;color:var(--gold2)">+${r} XP</div><p class="mut">Vuelve mañana a por otro cofre.</p><button class="cta green" onclick="quitSession()">CONTINUAR</button></div>`}
+
+// ───── Arena ─────
+function startArena(){let seen=Object.keys(G().cards).filter(id=>CARD[id]);let pool=seen.length>=8?seen:CARDS.map(c=>c[0]);Q={mode:'arena',pool:shuffle(pool),i:0,score:0,left:60,xp:0,combo:0,items:[1]};document.getElementById('ov').classList.add('on');document.body.style.overflow='hidden';document.getElementById('prog').style.width='100%';
+  Q.timer=setInterval(()=>{Q.left--;let t=document.getElementById('tmr');if(t)t.textContent=Q.left+'s';document.getElementById('prog').style.width=(Q.left/60*100)+'%';if(Q.left<=0){clearInterval(Q.timer);arenaEnd()}},1000);arenaQ()}
+function arenaQ(){if(!Q||Q.mode!=='arena')return;if(Q.i>=Q.pool.length){Q.pool=shuffle(Q.pool);Q.i=0}let c=CARD[Q.pool[Q.i]],opts=shuffle(c.o.map((t,i)=>({t,ok:i===0})));Q.cur=opts;document.getElementById('combo').innerHTML=`<span class="timer" id="tmr">${Q.left}s</span>`;
+  document.getElementById('stage').innerHTML=`<div class="tag" style="color:#ffb347">⚔️ ARENA · ${Q.score} aciertos</div><div class="qtxt">${esc(c.q)}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="arenaA(${i},this)">${esc(o.t)}</button>`).join('')}</div>`}
+function arenaA(i,b){let ok=Q.cur[i].ok;document.querySelectorAll('.opt').forEach((x,j)=>{x.onclick=null;if(Q.cur[j].ok)x.classList.add('ok');else if(j===i)x.classList.add('bad')});if(ok){Q.score++;Q.combo++;SFX.ok();buzz(10)}else{Q.combo=0;SFX.bad();buzz([30,20,30])}Q.i++;setTimeout(arenaQ,ok?350:700)}
+function rank(s){return s>=20?'👑':s>=15?'💎':s>=10?'🥇':s>=5?'🥈':'🥉'}
+function arenaEnd(){if(!Q)return;let s=Q.score,rec=s>G().arenaBest;if(rec)G().arenaBest=s;if(s)gain(s*3,'CUL');markDay();checkAch();if(rec&&s){confetti(100);SFX.lvl()}else SFX.chest();
+  document.getElementById('combo').textContent='';
+  document.getElementById('stage').innerHTML=`<div class="center"><div class="huge">${rank(s)}</div><div class="lbl">${rec&&s?'¡NUEVO RÉCORD!':'Fin del combate'}</div><div class="h" style="font-size:40px">${s} aciertos</div><p class="mut">Récord: ${G().arenaBest} · +${s*3} XP</p><button class="cta" onclick="startArena()">REVANCHA</button><button class="cta ghost" onclick="quitSession()">SALIR</button></div>`}
+
+// ───── Misiones de la vida real y gimnasio ─────
+function todayQuests(){let t=today(),codes=Object.keys(AREAS).filter(a=>a!=='DIS'),h=hash(t);let a1=codes[h%codes.length],a2=codes[(h+3)%codes.length],a3='DIS';return [a1,a2,a3].map((a,i)=>{let list=QUESTS[a];return {id:a+(hash(t+a)%list.length),a,t:list[hash(t+a)%list.length]}})}
+function doQuest(id,a,el){let q=G().quests[today()]||(G().quests[today()]=[]);if(q.includes(id))return;q.push(id);el.classList.add('on');el.textContent='✓';SFX.ok();buzz(15);gain(15,a,el);markDay();checkAch();setTimeout(()=>{renderAll();showLevelUp()},500)}
+function gymWeek(){let w=weekStart();return S.gym.filter(g=>g.date>=w).length}
+function logGym(type,el){if(S.gym.some(g=>g.date===today())){toast('Ya registraste el gimnasio hoy 💪');return}S.gym.unshift({date:today(),type,details:'Registrado desde el modo juego',feeling:'—'});SFX.ok();buzz(20);gain(25,'DIS',el);markDay();confetti(40);checkAch();setTimeout(()=>{renderAll();showLevelUp()},500)}
+function weekDays(){let w=weekStart(),n=0;for(let i=0;i<7;i++){let d=S.days[addDays(w,i)];if(d&&d.tasks&&d.tasks.game)n++}return n}
+function claimWeek(el){let w=weekStart();if(G().weekly[w])return;G().weekly[w]=true;gain(100,null,el);SFX.chest();confetti(120);renderAll();showLevelUp()}
+
+// ───── Logros ─────
+const ACH=[['first','🌱','Primer paso',()=>G().stats.sessions>=1],['c5','🔥','Combo x5',()=>G().stats.bestCombo>=5],['c10','☄️','Combo x10',()=>G().stats.bestCombo>=10],['s3','📅','Racha 3',()=>streak()>=3],['s7','🗓️','Racha 7',()=>streak()>=7],['s30','🏯','Racha 30',()=>streak()>=30],['m10','🧠','10 dominadas',()=>mastered()>=10],['m30','📚','30 dominadas',()=>mastered()>=30],['gym','🏋️','Semana gym 3/3',()=>gymWeek()>=3],['back','🔁','El regreso',()=>Object.keys(G().comeback).length>=1],['ar10','⚔️','Arena 10',()=>G().arenaBest>=10],['all','🗺️','Las 8 áreas',()=>Object.keys(AREAS).every(a=>(G().area[a]||0)>0)],['l5','⬆️','Nivel 5',()=>levelOf(S.xp)>=5],['l10','👑','Nivel 10',()=>levelOf(S.xp)>=10],['q10','✅','10 misiones reales',()=>Object.values(G().quests).reduce((a,q)=>a+q.length,0)>=10]];
+function checkAch(){ACH.forEach(([id,i,n,f])=>{if(!G().ach.includes(id)&&f()){G().ach.push(id);save();setTimeout(()=>{toast(i+' Logro desbloqueado: '+n);SFX.chest()},700)}})}
+
+// ───── Regreso tras una pausa ─────
+function checkComeback(){let g=G(),t=today();if(!g.last||g.comeback[t])return;let gap=diffDays(g.last,t);if(gap>=2){modal(`<div class="huge">🔁</div><div class="lbl">¡Has vuelto!</div><div class="h">Llevabas ${gap} días fuera</div><p class="mut">Volver es la habilidad más valiosa. Aquí tienes un bonus de regreso.</p><button class="cta green" onclick="claimBack(this)">RECOGER +30 XP</button>`)}}
+function claimBack(b){G().comeback[today()]=true;G().last=today();gain(30,null,b);SFX.chest();confetti(80);checkAch();closeModal();renderAll()}
+
+// ───── Pantallas ─────
+function modal(h){document.getElementById('mbox').innerHTML=h;document.getElementById('modal').classList.add('on')}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+function tab(s){SFX.tap();document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));scrollTo(0,0);renderAll()}
+function renderAll(){let L=levelOf(S.xp),a=need(L),b=need(L+1),p=Math.min(100,(S.xp-a)/(b-a)*100);
+  document.getElementById('lvl').textContent=L;document.getElementById('ttl').textContent=title(L);document.getElementById('ring').style.setProperty('--p',p.toFixed(1));document.getElementById('xpbar').style.width=p+'%';document.getElementById('xpnext').textContent=(S.xp-a)+' / '+(b-a)+' XP · nivel '+(L+1);document.getElementById('xp').textContent=S.xp;document.getElementById('streak').textContent=streak();
+  // Jugar
+  let doneToday=!!(S.days[today()]&&S.days[today()].tasks&&S.days[today()].tasks.game),pb=document.getElementById('playBtn'),f=AREAS[focusArea()];
+  pb.classList.toggle('done',doneToday&&!!G().chest[today()]);document.getElementById('playBig').textContent=G().chest[today()]?'¡Misión cumplida! Otra ronda':'¡A jugar!';document.getElementById('playFocus').textContent='Foco de hoy: '+f.i+' '+f.n;
+  let due=dueIds().length;document.getElementById('dueN').textContent=due;document.getElementById('dueTxt').textContent=due?'Toca para repasar':'Al día ✓';
+  let qd=G().quests[today()]||[];document.getElementById('quests').innerHTML=todayQuests().map(q=>`<div class="quest"><div class="qi">${AREAS[q.a].i}</div><div class="qt">${esc(q.t)}</div><button class="chk ${qd.includes(q.id)?'on':''}" onclick="doQuest('${q.id}','${q.a}',this)">${qd.includes(q.id)?'✓':''}</button></div>`).join('');
+  let gw=gymWeek(),gt=S.gym.some(g=>g.date===today());document.getElementById('gymTxt').textContent=gw+' / 3 sesiones'+(gw>=3?' · ¡objetivo! 💪':'');document.getElementById('gymBar').style.width=Math.min(100,gw/3*100)+'%';
+  document.getElementById('gymBtns').innerHTML=gt?'<div class="mut">✓ Entreno de hoy registrado (+25 XP)</div>':['💪 Fuerza','🏃 Cardio','🧘 Movilidad','⚽ Otro'].map(x=>`<button class="chip" onclick="logGym('${x.slice(x.indexOf(' ')+1)}',this)">${x}</button>`).join('')+'<div class="mut" style="width:100%;margin-top:4px">Toca lo que entrenaste hoy · +25 XP</div>';
+  let wd=weekDays(),wk=weekStart();document.getElementById('wkTxt').textContent=wd+' / 5 días · premio 100 XP';document.getElementById('wkBar').style.width=Math.min(100,wd/5*100)+'%';document.getElementById('wkClaim').innerHTML=G().weekly[wk]?'<div class="mut" style="margin-top:8px">✓ Premio semanal recogido</div>':wd>=5?'<button class="claim" onclick="claimWeek(this)">🎁 RECOGER 100 XP</button>':'';
+  // Mapa
+  document.getElementById('map').innerHTML=Object.entries(AREAS).map(([k,A])=>{let x=G().area[k]||0,lv=1+Math.floor(x/150),pr=(x%150)/150*100,tot=CARDS.filter(c=>c[1]===k).length,ms=Object.entries(G().cards).filter(([id,c])=>CARD[id]&&CARD[id].a===k&&c.box>=4).length;return `<button class="tile" onclick="startArea('${k}')"><div class="e">${A.i}</div><b>${A.n}</b><div class="lv">Nivel ${lv} · ${ms}/${tot} dominadas</div><div class="bar" style="margin-top:8px"><i style="width:${pr}%;background:${A.c}"></i></div></button>`}).join('');
+  // Arena
+  let ab=G().arenaBest;document.getElementById('arBest').textContent=ab;document.getElementById('arRank').textContent=rank(ab);document.getElementById('arNext').textContent=ab>=20?'👑':[5,10,15,20].find(x=>x>ab);
+  // Perfil
+  document.getElementById('mDays').textContent=Object.values(S.days).filter(active).length;document.getElementById('mMast').textContent=mastered();let s=G().stats;document.getElementById('mAcc').textContent=s.answers?Math.round(s.correct/s.answers*100)+'%':'—';
+  document.getElementById('ach').innerHTML=ACH.map(([id,i,n])=>`<div class="${G().ach.includes(id)?'on':''}"><i>${i}</i>${n}</div>`).join('');document.getElementById('sndTxt').textContent=G().sound?'Activado':'Desactivado'}
+function toggleSound(){G().sound=!G().sound;save();renderAll();SFX.tap()}
+
+// ───── Copias de seguridad ─────
+function download(name,data,type){try{let file=new File([data],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}}catch(e){}let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function exportBackup(){download('ALEX_2_backup_'+today()+'.json',JSON.stringify(S,null,2),'application/json')}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object'||!('xp'in x))throw 0;if(!confirm('¿Restaurar esta copia? Sustituirá los datos actuales de este dispositivo.'))return;localStorage.setItem(KEY+'_before_import',JSON.stringify(S));S=('learn'in x&&!('memories'in x))?normalize(fromV1(x)):normalize(x);save();toast('Copia restaurada')}catch(_){toast('Archivo de copia no válido')}};r.readAsText(f);e.target.value=''}
-function download(name,data,type){try{let file=new File([data],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}}catch(e){}let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function addRelation(){let n=document.getElementById('relationName').value.trim(),a=document.getElementById('relationAction').value.trim();if(!n||!a)return toast('Completa persona y acción');S.relations.push({n,a,date:today()});document.getElementById('relationName').value='';document.getElementById('relationAction').value='';save()}
-function renderRelations(){let el=document.getElementById('relationList');el.innerHTML=S.relations.map(r=>`<div class="feedback-item"><b>${esc(r.n)}</b><div class="tiny">${esc(r.a)}</div></div>`).join('')}
-function saveDateIdea(){let v=document.getElementById('dateIdea').value.trim();if(!v)return toast('Escribe una idea');S.ideas.unshift({date:today(),text:v});save();toast('Idea guardada')}
-function saveStory(){let v=document.getElementById('storyText').value.trim();if(!v)return toast('Escribe una práctica');S.stories.unshift({date:today(),text:v});save();toast('Práctica guardada')}
-function nextPrompt(){let i=Math.floor(Math.random()*prompts.length);document.getElementById('promptText').textContent=prompts[i]}
-function saveSamurai(){let v=document.getElementById('samuraiPractice').value.trim();if(!v)return toast('Escribe tu reflexión');S.samurai.unshift({date:today(),text:v});S.xp+=10;document.getElementById('samuraiPractice').value='';save();toast('Reflexión Samurái guardada · +10 XP')}
-function saveReview(){let keys=['revWin','revLearn','revApply','revBlock','revNext'],v=keys.map(k=>document.getElementById(k).value);if(!v.some(x=>x.trim()))return toast('Completa al menos una reflexión');S.reviews.unshift({date:today(),answers:v});S.xp+=15;save();toast('Revisión semanal guardada · +15 XP')}
-function resetApp(){if(!confirm('¿Seguro? Exporta antes una copia. Se borrarán los datos locales de ALEX.'))return;S=fresh();save();toast('Datos reiniciados')}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object'||!('xp'in x))throw 0;if(!confirm('¿Restaurar esta copia? Sustituirá los datos actuales de este dispositivo.'))return;localStorage.setItem(KEY+'_before_import',JSON.stringify(S));S=normalize(x);save();renderAll();toast('Copia restaurada ✓')}catch(_){toast('Archivo de copia no válido')}};r.readAsText(f);e.target.value=''}
 
-const aiCurriculum=[
-['Fundamentos de IA','Qué puede y qué no puede hacer la IA; modelos, contexto, límites y verificación.'],
-['Prompting avanzado','Instrucciones, contexto, ejemplos, criterios de calidad y evaluación de respuestas.'],
-['IA aplicada a marketing','Investigación, segmentación, creatividad, análisis de campañas y contenidos.'],
-['Productividad y automatización','Diseñar flujos, conectar herramientas, reducir tareas repetitivas y medir ahorro.'],
-['Agentes de IA','Herramientas, objetivos, memoria, supervisión humana y límites de autonomía.'],
-['Proyectos prácticos','Construir un pequeño prototipo, probarlo, documentarlo y mejorar su rendimiento.']
-];
-function addGym(){let type=document.getElementById('gymType').value,details=document.getElementById('gymDetails').value.trim();if(!details)return toast('Añade al menos un ejercicio o actividad');S.gym=S.gym||[];S.gym.unshift({date:today(),type,details,feeling:document.getElementById('gymFeeling').value});S.xp+=15;document.getElementById('gymDetails').value='';save();toast('Entrenamiento guardado · +15 XP')}
-function renderGym(){let el=document.getElementById('gymHistory');if(!el)return;let arr=S.gym||[];el.innerHTML=arr.length?arr.slice(0,12).map(g=>`<div class="feedback-item"><b>${esc(g.type)} · ${g.date}</b><p>${esc(g.details)}</p><span class="tiny">Sensación: ${esc(g.feeling)}</span></div>`).join(''):'<div class="empty">Todavía no hay sesiones registradas.</div>';let d=new Date(),day=(d.getDay()+6)%7,start=new Date(d);start.setDate(d.getDate()-day);let key=dkey(start),n=arr.filter(g=>g.date>=key).length;document.getElementById('gymProgress').style.width=Math.min(100,n/3*100)+'%';document.getElementById('gymCount').textContent=n+' de 3 sesiones esta semana'+(n>=3?' · objetivo base cumplido':'')}
-function renderAI(){let el=document.getElementById('aiModules');if(!el)return;S.aiDone=S.aiDone||[];el.innerHTML=aiCurriculum.map((m,i)=>`<div class="task ${S.aiDone.includes(i)?'done':''}"><input type="checkbox" ${S.aiDone.includes(i)?'checked':''} onchange="toggleAIModule(${i},this.checked)"><label><b>${i+1}. ${m[0]}</b><small>${m[1]}</small></label><span class="pill">${S.aiDone.includes(i)?'COMPLETADO':'+20 XP'}</span></div>`).join('');let list=document.getElementById('aiIdeas');if(list)list.innerHTML=(S.aiIdeas||[]).map(x=>`<div class="feedback-item"><b>${esc(x.problem)}</b><p>${esc(x.solution)}</p><span class="tiny">${x.date}</span></div>`).join('')}
-function toggleAIModule(i,v){S.aiDone=S.aiDone||[];if(v&&!S.aiDone.includes(i)){S.aiDone.push(i);S.xp+=20}else if(!v&&S.aiDone.includes(i)){S.aiDone=S.aiDone.filter(x=>x!==i);S.xp=Math.max(0,S.xp-20)}save()}
-function saveAIidea(){let p=document.getElementById('aiProblem').value.trim(),s=document.getElementById('aiSolution').value.trim();if(!p||!s)return toast('Completa problema y solución');S.aiIdeas=S.aiIdeas||[];S.aiIdeas.unshift({problem:p,solution:s,date:today()});S.xp+=10;document.getElementById('aiProblem').value='';document.getElementById('aiSolution').value='';save();toast('Experimento guardado · +10 XP')}
-function saveRewards(){S.rewards={week:document.getElementById('reward7').value,season:document.getElementById('reward30').value};save();document.getElementById('rewardSaved').textContent='Recompensas guardadas.'}
-function renderBadges(){let el=document.getElementById('badges');if(!el)return;let count=Object.values(S.days).filter(d=>Object.values(d.tasks||{}).some(Boolean)||d.minimum).length,mem=(S.memories||[]).length,gym=(S.gym||[]).length,items=[['Primer paso',count>=1,'Registra tu primer día.'],['Aprendiz curioso',mem>=1,'Guarda tu primera ficha.'],['Cuerpo en marcha',gym>=1,'Registra tu primer entrenamiento.'],['Constancia semanal',count>=7,'Completa siete días de compromiso.'],['Aprendiz aplicado',(S.aiDone||[]).length>=3,'Completa tres módulos de IA.'],['Temporada iniciada',S.xp>=300,'Alcanza 300 XP.']];el.innerHTML=items.map(x=>`<div class="area"><div class="area-icon">${x[1]?'★':'◇'}</div><div class="area-content"><b>${x[0]} ${x[1]?'<span class="green">· DESBLOQUEADO</span>':''}</b><p>${x[2]}</p></div></div>`).join('');let ax=document.getElementById('arenaXP'),ab=document.getElementById('arenaBar');if(ax)ax.textContent=(S.xp||0)+' XP';if(ab)ab.style.width=Math.min(100,(S.xp||0)/3)+'%';let r=S.rewards||{};if(document.getElementById('reward7'))document.getElementById('reward7').value=r.week||'';if(document.getElementById('reward30'))document.getElementById('reward30').value=r.season||''}
-
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-render();
-</script><script>window.ALEX_VERSION='3.3';</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
+// ───── Arranque ─────
+renderAll();checkAch();setTimeout(checkComeback,400);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!Q)renderAll()});
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body>
+</html>
