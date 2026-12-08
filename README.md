@@ -25,3 +25,10 @@ Sistema personal de desarrollo integral. PWA para iPhone publicada con GitHub Pa
 - Mapa de las 8 áreas con nivel por área y Arena contrarreloj de 60 s.
 - Bonus por volver después de una pausa.
 - El contenido está en `content.js` (fácil de ampliar). La versión anterior sigue en `classic.html` (Perfil → Modo clásico) con los mismos datos.
+
+## Cambios v4.1
+- Nueva pestaña **Notas**: notas «Para Claude» o «Recordatorio», con marcar como hecha y borrar.
+- **Feedback** con tipo y prioridad (+5 XP); se comparte con el modo clásico.
+- Botón «Enviar pendientes a Claude»: abre Compartir con el texto listo para pegar en el chat.
+- **Biblioteca** (`books.js`): ideas clave de 76 libros de referencia (10 por área; 6 en Orientación). Cada misión diaria incluye una carta de libro.
+- Logros «10 libros» y «50 libros», y progreso de la biblioteca en Perfil.

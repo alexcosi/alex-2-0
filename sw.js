@@ -1,8 +1,8 @@
-// ALEX 2.0 · service worker v4.0
+// ALEX 2.0 · service worker v4.1
 // Siempre intenta cargar la última versión desde internet (sin la caché de 10 min de GitHub).
 // Sin conexión, usa la copia guardada para que la app funcione igual.
-const CACHE = 'alex20-v4.0';
-const ASSETS = ['./', './index.html', './content.js', './classic.html', './manifest.webmanifest',
+const CACHE = 'alex20-v4.1';
+const ASSETS = ['./', './index.html', './content.js', './books.js', './classic.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/icon-180.png'];
 
 self.addEventListener('install', event => {

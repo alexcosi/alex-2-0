@@ -116,6 +116,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ach div.on{border-color:#806c45;color:var(--ink)}.ach div.on i{filter:none}
 .set{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);width:100%;text-align:left;font-size:16px}
 .set:first-of-type{border-top:0}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0e1b2c;border:1px solid var(--line);border-radius:16px;padding:12px 14px;resize:none;-webkit-user-select:text;user-select:text;outline:none}
+textarea:focus{border-color:var(--gold)}
+.chip.sel{background:#3a2f17;border-color:var(--gold);color:var(--gold2)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:12px}
+.seg button{padding:11px;border-radius:12px;font-weight:800;color:var(--mut)}.seg button.on{background:var(--p2);color:var(--ink)}
+.note{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.note:first-child{border-top:0}
+.note .chk{width:38px;height:38px;border-radius:12px;font-size:18px}
+.note .nt{flex:1;white-space:pre-wrap;word-break:break-word;font-size:15px}.note .nm{font-size:12px;color:var(--mut);margin-top:3px}
+.note.done .nt{text-decoration:line-through;opacity:.5}
+.del{font-size:18px;opacity:.6;padding:6px}
 </style>
 </head>
 <body>
@@ -158,9 +168,35 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="card"><div class="lbl">Rangos</div><p class="mut" style="margin:6px 0 0">🥉 Bronce 0–4 · 🥈 Plata 5–9 · 🥇 Oro 10–14 · 💎 Diamante 15–19 · 👑 Leyenda 20+</p></div>
   </section>
 
+  <!-- NOTAS Y FEEDBACK -->
+  <section class="scr" id="s-notes">
+    <div class="seg"><button class="on" data-n="notes" onclick="seg('notes')">📝 Notas</button><button data-n="fb" onclick="seg('fb')">💬 Feedback</button></div>
+    <div id="n-notes">
+      <div class="card">
+        <textarea id="noteTxt" rows="3" placeholder="Apunta algo: una idea para ALEX, un recordatorio…"></textarea>
+        <div class="gymbtns" id="noteType"><button class="chip sel" data-v="claude" onclick="pick('noteType',this)">🤖 Para Claude</button><button class="chip" data-v="me" onclick="pick('noteType',this)">📌 Recordatorio</button></div>
+        <button class="cta" style="margin-top:12px" onclick="addNote()">GUARDAR NOTA</button>
+      </div>
+      <div id="noteList"></div>
+    </div>
+    <div id="n-fb" style="display:none">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">¿Qué quieres cambiar de ALEX?</div>
+        <div class="gymbtns" id="fbType" style="margin-top:0"><button class="chip sel" data-v="Diseño" onclick="pick('fbType',this)">🎨 Diseño</button><button class="chip" data-v="Contenido" onclick="pick('fbType',this)">📚 Contenido</button><button class="chip" data-v="Error" onclick="pick('fbType',this)">🐞 Error</button><button class="chip" data-v="Idea" onclick="pick('fbType',this)">💡 Idea</button></div>
+        <div class="gymbtns" id="fbPri"><button class="chip" data-v="Alta" onclick="pick('fbPri',this)">🔴 Alta</button><button class="chip sel" data-v="Media" onclick="pick('fbPri',this)">🟡 Media</button><button class="chip" data-v="Baja" onclick="pick('fbPri',this)">🟢 Baja</button></div>
+        <textarea id="fbTxt" rows="3" placeholder="Describe el cambio…" style="margin-top:12px"></textarea>
+        <button class="cta" style="margin-top:12px" onclick="addFb()">GUARDAR FEEDBACK +5 XP</button>
+      </div>
+      <div id="fbList"></div>
+    </div>
+    <button class="cta ghost" style="margin-top:6px" onclick="sendClaude()">📤 ENVIAR PENDIENTES A CLAUDE</button>
+    <p class="mut" style="text-align:center;margin-top:8px">Abre el menú Compartir (o copia el texto) para pegarlo en el chat con Claude.</p>
+  </section>
+
   <!-- PERFIL -->
   <section class="scr" id="s-me">
     <div class="stats3" style="margin-top:0"><div><b id="mDays">0</b><span>Días jugados</span></div><div><b id="mMast">0</b><span>Cartas dominadas</span></div><div><b id="mAcc">—</b><span>Precisión</span></div></div>
+    <div class="card"><div class="lbl">📚 Biblioteca</div><div class="h" id="mBooks">0 / 76 libros descubiertos</div><div class="bar"><i id="mBooksBar"></i></div></div>
     <div class="card"><div class="lbl" style="margin-bottom:10px">Logros</div><div class="ach" id="ach"></div></div>
     <div class="card">
       <button class="set" onclick="toggleSound()"><span>🔊 Sonido</span><b id="sndTxt">Activado</b></button>
@@ -169,7 +205,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       <button class="set" onclick="location.href='classic.html'"><span>📜 Modo clásico (notas, Samurái, feedback)</span><b>›</b></button>
       <input type="file" id="imp" accept="application/json,.json" hidden onchange="importBackup(event)">
     </div>
-    <p class="mut" style="text-align:center">ALEX 2.0 · v4.0 · progreso guardado en este dispositivo</p>
+    <p class="mut" style="text-align:center">ALEX 2.0 · v4.1 · progreso guardado en este dispositivo</p>
   </section>
 </div>
 
@@ -177,6 +213,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <button class="on" data-s="play" onclick="tab('play')"><span>🎮</span>Jugar</button>
   <button data-s="map" onclick="tab('map')"><span>🗺️</span>Mapa</button>
   <button data-s="arena" onclick="tab('arena')"><span>⚔️</span>Arena</button>
+  <button data-s="notes" onclick="tab('notes')"><span>📝</span>Notas</button>
   <button data-s="me" onclick="tab('me')"><span>🏅</span>Perfil</button>
 </nav>
 
@@ -188,19 +225,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script src="content.js"></script>
+<script src="books.js"></script>
 <script>
 'use strict';
 const KEY='alex20_v2_state';
 const TITLES=['Iniciado','Aprendiz','Constante','Disciplinado','Guerrero','Estratega','Samurái','Maestro','Sensei','Leyenda'];
 const INTERVALS=[1,1,3,7,14,30,60];
 const FOCUS=['CUL','MEM','COM','ORI','IA','AUT','REL']; // domingo..sábado
-const CARD=Object.fromEntries(CARDS.map(c=>[c[0],{id:c[0],a:c[1],t:c[2],l:c[3],q:c[4],o:c[5],e:c[6]}]));
+const ALL=CARDS.concat(typeof BOOKS!=='undefined'?BOOKS:[]);
+const CARD=Object.fromEntries(ALL.map(c=>[c[0],{id:c[0],a:c[1],t:c[2],l:c[3],q:c[4],o:c[5],e:c[6],book:c[0].startsWith('b_')}]));
 const SC=SCENARIOS.map(s=>({id:s[0],a:s[1],q:s[2],o:s[3],e:s[4]}));
 
 // ───── Datos (compatibles con versiones anteriores) ─────
 function fresh(){return {xp:0,days:{},memories:[],feedback:[],relations:[],reviews:[],samurai:[],ideas:[],stories:[],selfActions:[],tasks:{},notes:{},gym:[],aiIdeas:[],aiDone:[],rewards:{},created:new Date().toISOString()}}
-function gfresh(){return {cards:{},area:{},seenSc:[],quests:{},chest:{},comeback:{},weekly:{},ach:[],last:null,arenaBest:0,sound:true,stats:{answers:0,correct:0,sessions:0,bestCombo:0}}}
-function normalize(x){const ARR=['memories','feedback','relations','reviews','samurai','ideas','stories','selfActions','gym','aiIdeas','aiDone'];let o=Object.assign(fresh(),(x&&typeof x==='object')?x:{});ARR.forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['days','tasks','notes','rewards'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});Object.keys(o.days).forEach(k=>{let d=o.days[k];if(!d||typeof d!=='object')d=o.days[k]={};d.tasks=d.tasks||{};d.notes=d.notes||{}});o.xp=Number(o.xp)||0;let g=Object.assign(gfresh(),o.game&&typeof o.game==='object'?o.game:{});g.stats=Object.assign(gfresh().stats,g.stats||{});['cards','area','quests','chest','comeback','weekly'].forEach(k=>{if(!g[k]||typeof g[k]!=='object')g[k]={}});['seenSc','ach'].forEach(k=>{if(!Array.isArray(g[k]))g[k]=[]});o.game=g;return o}
+function gfresh(){return {notes:[],cards:{},area:{},seenSc:[],quests:{},chest:{},comeback:{},weekly:{},ach:[],last:null,arenaBest:0,sound:true,stats:{answers:0,correct:0,sessions:0,bestCombo:0}}}
+function normalize(x){const ARR=['memories','feedback','relations','reviews','samurai','ideas','stories','selfActions','gym','aiIdeas','aiDone'];let o=Object.assign(fresh(),(x&&typeof x==='object')?x:{});ARR.forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['days','tasks','notes','rewards'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});Object.keys(o.days).forEach(k=>{let d=o.days[k];if(!d||typeof d!=='object')d=o.days[k]={};d.tasks=d.tasks||{};d.notes=d.notes||{}});o.xp=Number(o.xp)||0;let g=Object.assign(gfresh(),o.game&&typeof o.game==='object'?o.game:{});g.stats=Object.assign(gfresh().stats,g.stats||{});['cards','area','quests','chest','comeback','weekly'].forEach(k=>{if(!g[k]||typeof g[k]!=='object')g[k]={}});['seenSc','ach','notes'].forEach(k=>{if(!Array.isArray(g[k]))g[k]=[]});o.game=g;return o}
 function load(){try{let r=localStorage.getItem(KEY);if(r)return normalize(JSON.parse(r))}catch(e){try{let r=localStorage.getItem(KEY);if(r&&!localStorage.getItem(KEY+'_rescue'))localStorage.setItem(KEY+'_rescue',r)}catch(_){}}return normalize(null)}
 let S=load();const G=()=>S.game;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar. Haz una copia.')}}
@@ -245,15 +284,15 @@ function showLevelUp(){if(!pendingLevel)return false;let L=pendingLevel;pendingL
 function st(id){return G().cards[id]}
 function dueIds(area){let t=today();return Object.keys(G().cards).filter(id=>CARD[id]&&G().cards[id].due<=t&&(!area||CARD[id].a===area)).sort((a,b)=>G().cards[a].due.localeCompare(G().cards[b].due))}
 function grade(id,ok){let c=G().cards[id]||{box:0,due:today(),n:0,ok:0};c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,INTERVALS.length-1)}else c.box=0;c.due=addDays(today(),INTERVALS[c.box]);G().cards[id]=c}
-function unseen(area){return CARDS.map(c=>c[0]).filter(id=>!st(id)&&(!area||CARD[id].a===area))}
-function pickNew(area,n,avoid){let pool=unseen(area).filter(id=>!(avoid||[]).includes(id));if(pool.length<n)pool=pool.concat(unseen().filter(id=>!pool.includes(id)&&!(avoid||[]).includes(id)));if(pool.length<n){let seen=Object.keys(G().cards).filter(id=>CARD[id]&&(!area||CARD[id].a===area)).sort((a,b)=>G().cards[a].box-G().cards[b].box);pool=pool.concat(seen.filter(id=>!pool.includes(id)))}return pool.slice(0,n)}
+function unseen(area,book){return ALL.map(c=>c[0]).filter(id=>!st(id)&&(!area||CARD[id].a===area)&&(book===undefined||CARD[id].book===book))}
+function pickNew(area,n,avoid,book){let pool=unseen(area,book).filter(id=>!(avoid||[]).includes(id));if(pool.length<n)pool=pool.concat(unseen(null,book).filter(id=>!pool.includes(id)&&!(avoid||[]).includes(id)));if(pool.length<n)pool=pool.concat(unseen().filter(id=>!pool.includes(id)&&!(avoid||[]).includes(id)));if(pool.length<n){let seen=Object.keys(G().cards).filter(id=>CARD[id]&&(!area||CARD[id].a===area)).sort((a,b)=>G().cards[a].box-G().cards[b].box);pool=pool.concat(seen.filter(id=>!pool.includes(id)))}return pool.slice(0,n)}
 function weakArea(except){let codes=Object.keys(AREAS).filter(a=>a!==except);return codes.sort((a,b)=>(G().area[a]||0)-(G().area[b]||0))[0]}
 function pickSc(area){let pool=SC.filter(s=>s.a===area&&!G().seenSc.includes(s.id));if(!pool.length)pool=SC.filter(s=>!G().seenSc.includes(s.id));if(!pool.length)pool=SC;return pool[Math.floor(Math.random()*pool.length)]}
 function mastered(){return Object.values(G().cards).filter(c=>c.box>=4).length}
 
 // ───── Construir partidas ─────
 function focusArea(){return FOCUS[new Date().getDay()]}
-function buildDaily(){let f=focusArea(),n1=pickNew(f,1),n2=pickNew(weakArea(f),1,n1),news=n1.concat(n2);let due=dueIds().filter(id=>!news.includes(id)).slice(0,6);if(!due.length){let n3=pickNew(null,1,news);news=news.concat(n3)}let items=news.map(id=>({k:'learn',id}));items=items.concat(due.map(id=>({k:'quiz',id,rev:1})),news.map(id=>({k:'quiz',id})));items.push({k:'sc',sc:pickSc(f)});return items}
+function buildDaily(){let f=focusArea(),n1=pickNew(f,1,[],false),n2=pickNew(unseen(f,true).length?f:weakArea(f),1,n1,true),news=n1.concat(n2);let due=dueIds().filter(id=>!news.includes(id)).slice(0,6);if(!due.length){let n3=pickNew(null,1,news);news=news.concat(n3)}let items=news.map(id=>({k:'learn',id}));items=items.concat(due.map(id=>({k:'quiz',id,rev:1})),news.map(id=>({k:'quiz',id})));items.push({k:'sc',sc:pickSc(f)});return items}
 function buildQuick(){let due=dueIds().slice(0,3);if(due.length>=3)return due.map(id=>({k:'quiz',id,rev:1}));let n=pickNew(focusArea(),1);let items=[{k:'learn',id:n[0]},...due.map(id=>({k:'quiz',id,rev:1})),{k:'quiz',id:n[0]}];return items}
 function buildArea(a){let news=pickNew(a,2).filter(id=>CARD[id].a===a&&!st(id));let due=dueIds(a).slice(0,4);let items=news.map(id=>({k:'learn',id})).concat(due.map(id=>({k:'quiz',id,rev:1})),news.map(id=>({k:'quiz',id})));if(!items.length){let seen=Object.keys(G().cards).filter(id=>CARD[id]&&CARD[id].a===a);items=shuffle(seen).slice(0,4).map(id=>({k:'quiz',id,rev:1}))}let sc=SC.filter(s=>s.a===a);if(sc.length)items.push({k:'sc',sc:sc[Math.floor(Math.random()*sc.length)]});return items}
 
@@ -268,7 +307,7 @@ function quitSession(){if(Q&&Q.mode==='arena'){clearInterval(Q.timer)}document.g
 function setProg(){document.getElementById('prog').style.width=(Q.i/Q.items.length*100)+'%';let c=document.getElementById('combo');c.textContent=Q.combo>=2?'🔥x'+Q.combo:'';c.classList.remove('hot');void c.offsetWidth;if(Q.combo>=2)c.classList.add('hot')}
 function areaTag(a,label,color){let A=AREAS[a];return `<div class="tag" style="color:${color||A.c}">${A.i} ${label} · ${A.n.toUpperCase()}</div>`}
 function step(){setProg();let it=Q.items[Q.i],el=document.getElementById('stage');if(!it){return finish()}
-  if(it.k==='learn'){let c=CARD[it.id];el.innerHTML=`${areaTag(c.a,'APRENDE')}<div class="qtxt">${esc(c.t)}</div><p class="ltxt">${esc(c.l)}</p><div class="opts"><button class="cta" onclick="learned(this)">¡LO TENGO! +5</button></div>`;return}
+  if(it.k==='learn'){let c=CARD[it.id];el.innerHTML=`${areaTag(c.a,c.book?'📚 LIBRO':'APRENDE')}<div class="qtxt">${esc(c.t)}</div><p class="ltxt">${esc(c.l)}</p><div class="opts"><button class="cta" onclick="learned(this)">¡LO TENGO! +5</button></div>`;return}
   let q=it.k==='quiz'?CARD[it.id]:it.sc,label=it.k==='sc'?'APLICA':(it.rev?'REPASO':'RECUERDA'),color=it.k==='sc'?'#ffb347':(it.rev?'#8eb4d8':null);
   let opts=shuffle(q.o.map((t,i)=>({t,ok:i===0})));Q.cur={opts,it,q};
   el.innerHTML=`${areaTag(q.a,label,color)}<div class="qtxt">${esc(q.q)}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="answer(${i},this)">${esc(o.t)}</button>`).join('')}</div><div id="after"></div>`}
@@ -292,7 +331,7 @@ function openChest(){let r=[15,20,25,30,40,50][Math.floor(Math.random()*6)];G().
   document.getElementById('stage').innerHTML=`<div class="center"><div class="chest" style="animation:pop .5s">💰</div><div class="lbl">Cofre diario</div><div class="h" style="font-size:40px;color:var(--gold2)">+${r} XP</div><p class="mut">Vuelve mañana a por otro cofre.</p><button class="cta green" onclick="quitSession()">CONTINUAR</button></div>`}
 
 // ───── Arena ─────
-function startArena(){let seen=Object.keys(G().cards).filter(id=>CARD[id]);let pool=seen.length>=8?seen:CARDS.map(c=>c[0]);Q={mode:'arena',pool:shuffle(pool),i:0,score:0,left:60,xp:0,combo:0,items:[1]};document.getElementById('ov').classList.add('on');document.body.style.overflow='hidden';document.getElementById('prog').style.width='100%';
+function startArena(){let seen=Object.keys(G().cards).filter(id=>CARD[id]);let pool=seen.length>=8?seen:ALL.map(c=>c[0]);Q={mode:'arena',pool:shuffle(pool),i:0,score:0,left:60,xp:0,combo:0,items:[1]};document.getElementById('ov').classList.add('on');document.body.style.overflow='hidden';document.getElementById('prog').style.width='100%';
   Q.timer=setInterval(()=>{Q.left--;let t=document.getElementById('tmr');if(t)t.textContent=Q.left+'s';document.getElementById('prog').style.width=(Q.left/60*100)+'%';if(Q.left<=0){clearInterval(Q.timer);arenaEnd()}},1000);arenaQ()}
 function arenaQ(){if(!Q||Q.mode!=='arena')return;if(Q.i>=Q.pool.length){Q.pool=shuffle(Q.pool);Q.i=0}let c=CARD[Q.pool[Q.i]],opts=shuffle(c.o.map((t,i)=>({t,ok:i===0})));Q.cur=opts;document.getElementById('combo').innerHTML=`<span class="timer" id="tmr">${Q.left}s</span>`;
   document.getElementById('stage').innerHTML=`<div class="tag" style="color:#ffb347">⚔️ ARENA · ${Q.score} aciertos</div><div class="qtxt">${esc(c.q)}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="arenaA(${i},this)">${esc(o.t)}</button>`).join('')}</div>`}
@@ -311,7 +350,7 @@ function weekDays(){let w=weekStart(),n=0;for(let i=0;i<7;i++){let d=S.days[addD
 function claimWeek(el){let w=weekStart();if(G().weekly[w])return;G().weekly[w]=true;gain(100,null,el);SFX.chest();confetti(120);renderAll();showLevelUp()}
 
 // ───── Logros ─────
-const ACH=[['first','🌱','Primer paso',()=>G().stats.sessions>=1],['c5','🔥','Combo x5',()=>G().stats.bestCombo>=5],['c10','☄️','Combo x10',()=>G().stats.bestCombo>=10],['s3','📅','Racha 3',()=>streak()>=3],['s7','🗓️','Racha 7',()=>streak()>=7],['s30','🏯','Racha 30',()=>streak()>=30],['m10','🧠','10 dominadas',()=>mastered()>=10],['m30','📚','30 dominadas',()=>mastered()>=30],['gym','🏋️','Semana gym 3/3',()=>gymWeek()>=3],['back','🔁','El regreso',()=>Object.keys(G().comeback).length>=1],['ar10','⚔️','Arena 10',()=>G().arenaBest>=10],['all','🗺️','Las 8 áreas',()=>Object.keys(AREAS).every(a=>(G().area[a]||0)>0)],['l5','⬆️','Nivel 5',()=>levelOf(S.xp)>=5],['l10','👑','Nivel 10',()=>levelOf(S.xp)>=10],['q10','✅','10 misiones reales',()=>Object.values(G().quests).reduce((a,q)=>a+q.length,0)>=10]];
+const ACH=[['first','🌱','Primer paso',()=>G().stats.sessions>=1],['c5','🔥','Combo x5',()=>G().stats.bestCombo>=5],['c10','☄️','Combo x10',()=>G().stats.bestCombo>=10],['s3','📅','Racha 3',()=>streak()>=3],['s7','🗓️','Racha 7',()=>streak()>=7],['s30','🏯','Racha 30',()=>streak()>=30],['m10','🧠','10 dominadas',()=>mastered()>=10],['m30','📚','30 dominadas',()=>mastered()>=30],['gym','🏋️','Semana gym 3/3',()=>gymWeek()>=3],['back','🔁','El regreso',()=>Object.keys(G().comeback).length>=1],['ar10','⚔️','Arena 10',()=>G().arenaBest>=10],['all','🗺️','Las 8 áreas',()=>Object.keys(AREAS).every(a=>(G().area[a]||0)>0)],['l5','⬆️','Nivel 5',()=>levelOf(S.xp)>=5],['l10','👑','Nivel 10',()=>levelOf(S.xp)>=10],['bk10','📚','10 libros',()=>Object.keys(G().cards).filter(id=>id.startsWith('b_')).length>=10],['bk50','🏛️','50 libros',()=>Object.keys(G().cards).filter(id=>id.startsWith('b_')).length>=50],['q10','✅','10 misiones reales',()=>Object.values(G().quests).reduce((a,q)=>a+q.length,0)>=10]];
 function checkAch(){ACH.forEach(([id,i,n,f])=>{if(!G().ach.includes(id)&&f()){G().ach.push(id);save();setTimeout(()=>{toast(i+' Logro desbloqueado: '+n);SFX.chest()},700)}})}
 
 // ───── Regreso tras una pausa ─────
@@ -333,13 +372,31 @@ function renderAll(){let L=levelOf(S.xp),a=need(L),b=need(L+1),p=Math.min(100,(S
   document.getElementById('gymBtns').innerHTML=gt?'<div class="mut">✓ Entreno de hoy registrado (+25 XP)</div>':['💪 Fuerza','🏃 Cardio','🧘 Movilidad','⚽ Otro'].map(x=>`<button class="chip" onclick="logGym('${x.slice(x.indexOf(' ')+1)}',this)">${x}</button>`).join('')+'<div class="mut" style="width:100%;margin-top:4px">Toca lo que entrenaste hoy · +25 XP</div>';
   let wd=weekDays(),wk=weekStart();document.getElementById('wkTxt').textContent=wd+' / 5 días · premio 100 XP';document.getElementById('wkBar').style.width=Math.min(100,wd/5*100)+'%';document.getElementById('wkClaim').innerHTML=G().weekly[wk]?'<div class="mut" style="margin-top:8px">✓ Premio semanal recogido</div>':wd>=5?'<button class="claim" onclick="claimWeek(this)">🎁 RECOGER 100 XP</button>':'';
   // Mapa
-  document.getElementById('map').innerHTML=Object.entries(AREAS).map(([k,A])=>{let x=G().area[k]||0,lv=1+Math.floor(x/150),pr=(x%150)/150*100,tot=CARDS.filter(c=>c[1]===k).length,ms=Object.entries(G().cards).filter(([id,c])=>CARD[id]&&CARD[id].a===k&&c.box>=4).length;return `<button class="tile" onclick="startArea('${k}')"><div class="e">${A.i}</div><b>${A.n}</b><div class="lv">Nivel ${lv} · ${ms}/${tot} dominadas</div><div class="bar" style="margin-top:8px"><i style="width:${pr}%;background:${A.c}"></i></div></button>`}).join('');
+  document.getElementById('map').innerHTML=Object.entries(AREAS).map(([k,A])=>{let x=G().area[k]||0,lv=1+Math.floor(x/150),pr=(x%150)/150*100,tot=ALL.filter(c=>c[1]===k).length,ms=Object.entries(G().cards).filter(([id,c])=>CARD[id]&&CARD[id].a===k&&c.box>=4).length;return `<button class="tile" onclick="startArea('${k}')"><div class="e">${A.i}</div><b>${A.n}</b><div class="lv">Nivel ${lv} · ${ms}/${tot} dominadas</div><div class="bar" style="margin-top:8px"><i style="width:${pr}%;background:${A.c}"></i></div></button>`}).join('');
   // Arena
   let ab=G().arenaBest;document.getElementById('arBest').textContent=ab;document.getElementById('arRank').textContent=rank(ab);document.getElementById('arNext').textContent=ab>=20?'👑':[5,10,15,20].find(x=>x>ab);
   // Perfil
-  document.getElementById('mDays').textContent=Object.values(S.days).filter(active).length;document.getElementById('mMast').textContent=mastered();let s=G().stats;document.getElementById('mAcc').textContent=s.answers?Math.round(s.correct/s.answers*100)+'%':'—';
-  document.getElementById('ach').innerHTML=ACH.map(([id,i,n])=>`<div class="${G().ach.includes(id)?'on':''}"><i>${i}</i>${n}</div>`).join('');document.getElementById('sndTxt').textContent=G().sound?'Activado':'Desactivado'}
+  let nb=Object.keys(G().cards).filter(id=>id.startsWith('b_')).length,tb=ALL.filter(c=>c[0].startsWith('b_')).length;document.getElementById('mBooks').textContent=nb+' / '+tb+' libros descubiertos';document.getElementById('mBooksBar').style.width=(nb/tb*100)+'%';document.getElementById('mDays').textContent=Object.values(S.days).filter(active).length;document.getElementById('mMast').textContent=mastered();let s=G().stats;document.getElementById('mAcc').textContent=s.answers?Math.round(s.correct/s.answers*100)+'%':'—';
+  document.getElementById('ach').innerHTML=ACH.map(([id,i,n])=>`<div class="${G().ach.includes(id)?'on':''}"><i>${i}</i>${n}</div>`).join('');document.getElementById('sndTxt').textContent=G().sound?'Activado':'Desactivado';renderNotes()}
 function toggleSound(){G().sound=!G().sound;save();renderAll();SFX.tap()}
+
+// ───── Notas y feedback ─────
+function seg(n){document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.n===n));document.getElementById('n-notes').style.display=n==='notes'?'':'none';document.getElementById('n-fb').style.display=n==='fb'?'':'none';SFX.tap()}
+function pick(group,el){document.querySelectorAll('#'+group+' .chip').forEach(b=>b.classList.toggle('sel',b===el));SFX.tap()}
+function picked(group){let b=document.querySelector('#'+group+' .chip.sel');return b?b.dataset.v:''}
+function addNote(){let t=document.getElementById('noteTxt'),v=t.value.trim();if(!v)return toast('Escribe primero la nota');if(!Array.isArray(G().notes))G().notes=[];G().notes.unshift({id:Date.now(),text:v,t:picked('noteType'),done:false,date:today()});t.value='';t.blur();save();SFX.ok();toast('📝 Nota guardada');renderNotes()}
+function toggleNote(id){let n=G().notes.find(x=>x.id===id);if(!n)return;n.done=!n.done;save();n.done?SFX.ok():SFX.tap();renderNotes()}
+function delNote(id){if(!confirm('¿Borrar esta nota?'))return;G().notes=G().notes.filter(x=>x.id!==id);save();renderNotes()}
+function addFb(){let t=document.getElementById('fbTxt'),v=t.value.trim();if(!v)return toast('Describe primero el cambio');S.feedback.unshift({id:Date.now(),type:picked('fbType'),priority:picked('fbPri'),text:v,date:today(),done:false});t.value='';t.blur();gain(5,null,document.querySelector('#n-fb .cta'));SFX.ok();toast('💬 Feedback guardado');renderNotes();setTimeout(showLevelUp,400)}
+function toggleFb(i){let f=S.feedback[i];if(!f)return;f.done=!f.done;save();f.done?SFX.ok():SFX.tap();renderNotes()}
+function delFb(i){if(!confirm('¿Borrar este feedback?'))return;S.feedback.splice(i,1);save();renderNotes()}
+function renderNotes(){let notes=(G().notes||[]).slice().sort((a,b)=>a.done-b.done);
+  document.getElementById('noteList').innerHTML=notes.length?'<div class="card">'+notes.map(n=>`<div class="note ${n.done?'done':''}"><button class="chk ${n.done?'on':''}" onclick="toggleNote(${n.id})">${n.done?'✓':''}</button><div style="flex:1"><div class="nt">${esc(n.text)}</div><div class="nm">${n.t==='claude'?'🤖 Para Claude':'📌 Recordatorio'} · ${n.date}</div></div><button class="del" onclick="delNote(${n.id})">🗑</button></div>`).join('')+'</div>':'<p class="mut" style="text-align:center">Aún no tienes notas.</p>';
+  let fbs=S.feedback.map((f,i)=>({f,i})).sort((a,b)=>(!!a.f.done)-(!!b.f.done));
+  document.getElementById('fbList').innerHTML=fbs.length?'<div class="card">'+fbs.map(({f,i})=>`<div class="note ${f.done?'done':''}"><button class="chk ${f.done?'on':''}" onclick="toggleFb(${i})">${f.done?'✓':''}</button><div style="flex:1"><div class="nt">${esc(f.text)}</div><div class="nm">${esc(f.type||'Feedback')} · ${esc(f.priority||'')} · ${esc(f.date||'')}${f.done?' · aplicado':''}</div></div><button class="del" onclick="delFb(${i})">🗑</button></div>`).join('')+'</div>':'<p class="mut" style="text-align:center">Aún no has dejado feedback.</p>'}
+function sendClaude(){let ns=(G().notes||[]).filter(n=>!n.done&&n.t==='claude'),fs=S.feedback.filter(f=>!f.done);if(!ns.length&&!fs.length)return toast('No hay nada pendiente para Claude');
+  let txt='ALEX 2.0 · pendientes para Claude ('+today()+')\n';if(fs.length)txt+='\nFEEDBACK\n'+fs.map(f=>'- ['+(f.type||'Feedback')+' · '+(f.priority||'')+'] '+f.text).join('\n')+'\n';if(ns.length)txt+='\nNOTAS PARA CLAUDE\n'+ns.map(n=>'- '+n.text).join('\n')+'\n';
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Copiado. Pégalo en el chat con Claude'))}else toast('No se pudo compartir')}
 
 // ───── Copias de seguridad ─────
 function download(name,data,type){try{let file=new File([data],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}}catch(e){}let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
